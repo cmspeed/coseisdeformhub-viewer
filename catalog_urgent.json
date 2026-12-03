@@ -1697,8 +1697,12 @@
             "post": "restituted"
           },
           "production": {
-            "status": "pending",
-            "note": "Waiting for precise orbits (about 3 weeks after the post-event image)"
+            "status": "available",
+            "event_id": "us6000u43g",
+            "dataset_id": "m_70_189_km_ene_of_nagqu_china-A070",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-A-R-070-tops-20261107_20261014-114151-00093E_00032N-PP-502f-v1_0_0/S1-COSEIS_SAR-A-R-070-tops-20261107_20261014-114151-00093E_00032N-PP-502f-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same images, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1720,8 +1724,12 @@
             "post": "restituted"
           },
           "production": {
-            "status": "pending",
-            "note": "Made; not in the Production tab yet"
+            "status": "available",
+            "event_id": "us6000u43g",
+            "dataset_id": "m_70_189_km_ene_of_nagqu_china-A143",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-A-R-143-tops-20261031_20261019-115004-00091E_00031N-PP-c607-v1_0_0/S1-COSEIS_SAR-A-R-143-tops-20261031_20261019-115004-00091E_00031N-PP-c607-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same images, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1743,8 +1751,12 @@
             "post": "restituted"
           },
           "production": {
-            "status": "pending",
-            "note": "Waiting for precise orbits (about 3 weeks after the post-event image)"
+            "status": "available",
+            "event_id": "us6000u43g",
+            "dataset_id": "m_70_189_km_ene_of_nagqu_china-D077",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-D-R-077-tops-20261107_20261014-234452-00092E_00031N-PP-0a56-v1_0_0/S1-COSEIS_SAR-D-R-077-tops-20261107_20261014-234452-00092E_00031N-PP-0a56-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same images, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1778,8 +1790,8 @@
         }
       ],
       "production": {
-        "status": "pending",
-        "note": "Pending: made once precise orbits exist, about 3 weeks after each post-event image"
+        "status": "available",
+        "note": "Available in the Production tab"
       }
     },
     {
@@ -1920,8 +1932,12 @@
             "post": "restituted"
           },
           "production": {
-            "status": "pending",
-            "note": "Waiting for precise orbits (about 3 weeks after the post-event image)"
+            "status": "available",
+            "event_id": "us6000u4jb",
+            "dataset_id": "m_61_163_km_nw_of_portolry_vanuatu-A154",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_61_163_km_nw_of_portolry_vanuatu_us6000u4jb/S1-COSEIS_SAR-A-R-154-tops-20261101_20261020-072149-00165E_00016S-PP-0e2f-v1_0_0/S1-COSEIS_SAR-A-R-154-tops-20261101_20261020-072149-00165E_00016S-PP-0e2f-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same images, precise orbits"
           }
         }
       ],
@@ -1933,8 +1949,8 @@
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_63_170_km_nw_of_portolry_vanuatu_us6000u4jb",
       "production": {
-        "status": "pending",
-        "note": "Pending: made once precise orbits exist, about 3 weeks after each post-event image"
+        "status": "available",
+        "note": "Available in the Production tab"
       }
     },
     {
@@ -2113,8 +2129,12 @@
             "post": "restituted"
           },
           "production": {
-            "status": "pending",
-            "note": "Waiting for precise orbits (about 3 weeks after the post-event image)"
+            "status": "available",
+            "event_id": "us7000tupl",
+            "dataset_id": "m_60_165_km_nw_of_portolry_vanuatu-A154",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_60_164_km_nw_of_portolry_vanuatu_us7000tupl/S1-COSEIS_SAR-A-R-154-tops-20261113_20261101-072148-00165E_00016S-PP-0719-v1_0_0/S1-COSEIS_SAR-A-R-154-tops-20261113_20261101-072148-00165E_00016S-PP-0719-v1_0_0.nc",
+            "same_pair": false,
+            "note": "Precise orbits, historic-mode pair 20261113 / 20261101"
           }
         }
       ],
@@ -2126,8 +2146,8 @@
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_60_165_km_nw_of_portolry_vanuatu_us7000tupl",
       "production": {
-        "status": "pending",
-        "note": "Pending: made once precise orbits exist, about 3 weeks after each post-event image"
+        "status": "available",
+        "note": "Available in the Production tab"
       }
     },
     {
@@ -2303,13 +2323,149 @@
         "status": "not_planned",
         "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
       }
+    },
+    {
+      "event_id": "us7000tyxi",
+      "name": "2026 M 5.8 - 42 km NNE of Ruteng, Indonesia",
+      "magnitude": 5.8,
+      "date": "2026-11-18",
+      "location": "M 5.8 - 42 km NNE of Ruteng, Indonesia",
+      "epicenter": {
+        "lat": -8.2391,
+        "lon": 120.5408
+      },
+      "bounds": {
+        "lon_min": 120.23236209699999,
+        "lon_max": 122.90847534899999,
+        "lat_min": -8.567500942999999,
+        "lat_max": -6.577777128999999
+      },
+      "datasets": [
+        {
+          "dataset_id": "m_58_40_km_n_of_ruteng_indonesia-A112",
+          "name": "Ascending Track 112",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_58_40_km_n_of_ruteng_indonesia_us7000tyxi/S1-COSEIS_SAR_UR-A-R-112-tops-20261122_20261110-101642-00120E_00009S-PP-f24c-v1_0_0/S1-COSEIS_SAR_UR-A-R-112-tops-20261122_20261110-101642-00120E_00009S-PP-f24c-v1_0_0.nc",
+          "satellite": "Sentinel-1D_Sentinel-1D",
+          "track": "112",
+          "orbit_direction": "ascending",
+          "date_range": "20261122 - 20261110",
+          "description": "Ascending Track 112",
+          "product": "S1-COSEIS_SAR_UR-A-R-112-tops-20261122_20261110-101642-00120E_00009S-PP-f24c-v1_0_0",
+          "orbits": {
+            "pre": "restituted",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        }
+      ],
+      "metadata": {
+        "depth_km": 10,
+        "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyxi",
+        "pager_alert": "green"
+      },
+      "has_model": false,
+      "folder": "URGENT_RESPONSE/2026/m_58_40_km_n_of_ruteng_indonesia_us7000tyxi",
+      "production": {
+        "status": "not_planned",
+        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+      }
+    },
+    {
+      "event_id": "us6000ucly",
+      "name": "2026 M 5.9 - 238 km SW of Yanglong, China",
+      "magnitude": 5.9,
+      "date": "2026-11-21",
+      "location": "M 5.9 - 238 km SW of Yanglong, China",
+      "epicenter": {
+        "lat": 37.1958,
+        "lon": 96.6398
+      },
+      "bounds": {
+        "lon_min": 93.005039693,
+        "lon_max": 99.598098123,
+        "lat_min": 34.799680773000006,
+        "lat_max": 39.118849295000004
+      },
+      "datasets": [
+        {
+          "dataset_id": "m_59_238_km_sw_of_yanglong_china-A099",
+          "name": "Ascending Track 099",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-A-R-099-tops-20261121_20261109-112644-00096E_00036N-PP-b388-v1_0_0/S1-COSEIS_SAR_UR-A-R-099-tops-20261121_20261109-112644-00096E_00036N-PP-b388-v1_0_0.nc",
+          "satellite": "Sentinel-1D_Sentinel-1D",
+          "track": "099",
+          "orbit_direction": "ascending",
+          "date_range": "20261121 - 20261109",
+          "description": "Ascending Track 099",
+          "product": "S1-COSEIS_SAR_UR-A-R-099-tops-20261121_20261109-112644-00096E_00036N-PP-b388-v1_0_0",
+          "orbits": {
+            "pre": "restituted",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        },
+        {
+          "dataset_id": "m_59_238_km_sw_of_yanglong_china-A172",
+          "name": "Ascending Track 172",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-A-R-172-tops-20261126_20261114-113431-00095E_00035N-PP-98f7-v1_0_0/S1-COSEIS_SAR_UR-A-R-172-tops-20261126_20261114-113431-00095E_00035N-PP-98f7-v1_0_0.nc",
+          "satellite": "Sentinel-1D_Sentinel-1D",
+          "track": "172",
+          "orbit_direction": "ascending",
+          "date_range": "20261126 - 20261114",
+          "description": "Ascending Track 172",
+          "product": "S1-COSEIS_SAR_UR-A-R-172-tops-20261126_20261114-113431-00095E_00035N-PP-98f7-v1_0_0",
+          "orbits": {
+            "pre": "restituted",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        },
+        {
+          "dataset_id": "m_59_238_km_sw_of_yanglong_china-D077",
+          "name": "Descending Track 077",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0/S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0.nc",
+          "satellite": "Sentinel-1D_Sentinel-1D",
+          "track": "077",
+          "orbit_direction": "descending",
+          "date_range": "20261201 - 20261119",
+          "description": "Descending Track 077",
+          "product": "S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0",
+          "orbits": {
+            "pre": "restituted",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        }
+      ],
+      "metadata": {
+        "depth_km": 10,
+        "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ucly",
+        "pager_alert": "yellow"
+      },
+      "has_model": false,
+      "folder": "URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly",
+      "production": {
+        "status": "not_planned",
+        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+      }
     }
   ],
-  "total_events": 25,
-  "total_datasets": 57,
+  "total_events": 27,
+  "total_datasets": 61,
   "production_counts": {
-    "pending": 5,
-    "available": 13,
-    "not_planned": 39
+    "pending": 0,
+    "available": 18,
+    "not_planned": 43
   }
 }
