@@ -37,7 +37,7 @@
             "dataset_id": "m_63_32_km_sw_of_sarangani_philippines-A069",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_63_32_km_sw_of_sarangani_philippines_us6000ti6x/S1-COSEIS_SAR-A-R-069-tops-20260809_20260728-095536-00123E_00005N-PP-1a77-v1_0_0/S1-COSEIS_SAR-A-R-069-tops-20260809_20260728-095536-00123E_00005N-PP-1a77-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000ti6x",
@@ -91,7 +91,7 @@
             "dataset_id": "m_63_32_km_sw_of_sarangani_philippines-D163",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_63_32_km_sw_of_sarangani_philippines_us6000ti6x/S1-COSEIS_SAR-D-R-163-tops-20260809_20260728-212420-00124E_00004N-PP-7e08-v1_0_0/S1-COSEIS_SAR-D-R-163-tops-20260809_20260728-212420-00124E_00004N-PP-7e08-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000ti6x",
@@ -253,8 +253,18 @@
             "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A010",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
-          }
+            "note": "Same dates, precise orbits"
+          },
+          "contains_events": [
+            "us6000tkt2",
+            "us6000tkta",
+            "us6000tkub",
+            "us6000tkuf",
+            "us6000tl6a",
+            "us6000tlxq",
+            "us6000tm0u",
+            "us6000tm1j"
+          ]
         },
         {
           "dataset_id": "m_77_68_km_nnw_of_ende_indonesia-A112",
@@ -276,7 +286,7 @@
             "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A112",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-112-tops-20260818_20260806-101629-00120E_00010S-PP-2580-v1_0_0/S1-COSEIS_SAR-A-R-112-tops-20260818_20260806-101629-00120E_00010S-PP-2580-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000tkt2",
@@ -284,7 +294,8 @@
             "us6000tkub",
             "us6000tku7",
             "us6000tkuc",
-            "us6000tkuf"
+            "us6000tkuf",
+            "us6000tl6a"
           ]
         },
         {
@@ -307,8 +318,20 @@
             "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-D061",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-D-R-061-tops-20260820_20260802-213559-00119E_00010S-PP-f0c8-v1_0_0/S1-COSEIS_SAR-D-R-061-tops-20260820_20260802-213559-00119E_00010S-PP-f0c8-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
-          }
+            "note": "Same dates, precise orbits"
+          },
+          "contains_events": [
+            "us6000tkt2",
+            "us6000tkta",
+            "us6000tkub",
+            "us6000tku7",
+            "us6000tkuc",
+            "us6000tkuf",
+            "us6000tl6a",
+            "us6000tlxq",
+            "us6000tm0u",
+            "us6000tm1j"
+          ]
         },
         {
           "dataset_id": "m_77_68_km_nnw_of_ende_indonesia-D163",
@@ -330,7 +353,7 @@
             "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-D163",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-D-R-163-tops-20260821_20260809-212806-00121E_00010S-PP-3007-v1_0_0/S1-COSEIS_SAR-D-R-163-tops-20260821_20260809-212806-00121E_00010S-PP-3007-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000tkt2",
@@ -431,6 +454,22 @@
           "has_own_entry": false
         },
         {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-16 06:51:46 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 32.9,
+          "distance_km": 98,
+          "epicenter": {
+            "lat": -7.9122,
+            "lon": 120.5641
+          },
+          "depth_km": 11,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tl6a",
+          "has_own_entry": true
+        },
+        {
           "event_id": "us6000tlxq",
           "name": "M 5.5 - 48 km N of Ruteng, Indonesia",
           "magnitude": 5.5,
@@ -445,6 +484,22 @@
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tlxq",
           "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "magnitude": 5.7,
+          "time": "2026-08-19 22:45:17 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 120.8,
+          "distance_km": 88,
+          "epicenter": {
+            "lat": -8.3418,
+            "lon": 120.5442
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm0u",
+          "has_own_entry": true
         },
         {
           "event_id": "us6000tm1j",
@@ -466,7 +521,27 @@
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
-      }
+      },
+      "included_in": [
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "relation": "mainshock",
+          "datasets": 1
+        },
+        {
+          "event_id": "us6000tkta",
+          "name": "M 5.9 - 40 km NE of Labuan Bajo, Indonesia",
+          "relation": "mainshock",
+          "datasets": 1
+        },
+        {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "relation": "mainshock",
+          "datasets": 2
+        }
+      ]
     },
     {
       "event_id": "us6000tkta",
@@ -500,13 +575,22 @@
             "post": "restituted"
           },
           "production": {
-            "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+            "status": "available",
+            "event_id": "us6000tkt2",
+            "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A010",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
+            "us6000tkt2",
             "us6000tkta",
+            "us6000tkub",
             "us6000tkuf",
-            "us6000tlxq"
+            "us6000tl6a",
+            "us6000tlxq",
+            "us6000tm0u",
+            "us6000tm1j"
           ]
         }
       ],
@@ -517,7 +601,41 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_59_36_km_ne_of_labuan_bajo_indonesia_us6000tkta",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000tkt2",
       "related_events": [
+        {
+          "event_id": "us6000tkt2",
+          "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
+          "magnitude": 7.8,
+          "time": "2026-08-14 21:58:21 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -0.3,
+          "distance_km": 132,
+          "epicenter": {
+            "lat": -8.3358,
+            "lon": 121.3446
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkt2",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tkub",
+          "name": "M 5.5 - 62 km ENE of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-14 22:16:59 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 0.1,
+          "distance_km": 99,
+          "epicenter": {
+            "lat": -8.4867,
+            "lon": 121.0158
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkub",
+          "has_own_entry": false
+        },
         {
           "event_id": "us6000tkuf",
           "name": "M 5.5 - 28 km NE of Labuan Bajo, Indonesia",
@@ -535,6 +653,22 @@
           "has_own_entry": false
         },
         {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-16 06:51:46 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 32.6,
+          "distance_km": 58,
+          "epicenter": {
+            "lat": -7.9122,
+            "lon": 120.5641
+          },
+          "depth_km": 11,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tl6a",
+          "has_own_entry": true
+        },
+        {
           "event_id": "us6000tlxq",
           "name": "M 5.5 - 48 km N of Ruteng, Indonesia",
           "magnitude": 5.5,
@@ -549,18 +683,62 @@
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tlxq",
           "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "magnitude": 5.7,
+          "time": "2026-08-19 22:45:17 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 120.5,
+          "distance_km": 45,
+          "epicenter": {
+            "lat": -8.3418,
+            "lon": 120.5442
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm0u",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tm1j",
+          "name": "M 5.6 - 42 km N of Ruteng, Indonesia",
+          "magnitude": 5.6,
+          "time": "2026-08-20 02:46:58 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 124.6,
+          "distance_km": 42,
+          "epicenter": {
+            "lat": -8.2328,
+            "lon": 120.5308
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm1j",
+          "has_own_entry": false
         }
       ],
       "production": {
-        "status": "not_planned",
-        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+        "status": "available",
+        "note": "Available in the Production tab"
       },
       "included_in": [
         {
           "event_id": "us6000tkt2",
           "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
           "relation": "aftershock",
+          "datasets": 3
+        },
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "relation": "aftershock",
           "datasets": 1
+        },
+        {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "relation": "aftershock",
+          "datasets": 2
         }
       ]
     },
@@ -596,9 +774,23 @@
             "post": "restituted"
           },
           "production": {
-            "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-          }
+            "status": "available",
+            "event_id": "us6000tkt2",
+            "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A010",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same dates, precise orbits"
+          },
+          "contains_events": [
+            "us6000tkt2",
+            "us6000tkta",
+            "us6000tkub",
+            "us6000tkuf",
+            "us6000tl6a",
+            "us6000tlxq",
+            "us6000tm0u",
+            "us6000tm1j"
+          ]
         },
         {
           "dataset_id": "m_55_76_km_n_of_ruteng_indonesia-A112",
@@ -615,9 +807,22 @@
             "post": "restituted"
           },
           "production": {
-            "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-          }
+            "status": "available",
+            "event_id": "us6000tkt2",
+            "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A112",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-112-tops-20260818_20260806-101629-00120E_00010S-PP-2580-v1_0_0/S1-COSEIS_SAR-A-R-112-tops-20260818_20260806-101629-00120E_00010S-PP-2580-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same dates, precise orbits"
+          },
+          "contains_events": [
+            "us6000tkt2",
+            "us6000tkta",
+            "us6000tkub",
+            "us6000tku7",
+            "us6000tkuc",
+            "us6000tkuf",
+            "us6000tl6a"
+          ]
         }
       ],
       "metadata": {
@@ -627,10 +832,178 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_55_76_km_n_of_ruteng_indonesia_us6000tl6a",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000tkt2",
+      "related_events": [
+        {
+          "event_id": "us6000tkt2",
+          "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
+          "magnitude": 7.8,
+          "time": "2026-08-14 21:58:21 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -32.9,
+          "distance_km": 98,
+          "epicenter": {
+            "lat": -8.3358,
+            "lon": 121.3446
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkt2",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tkta",
+          "name": "M 5.9 - 40 km NE of Labuan Bajo, Indonesia",
+          "magnitude": 5.9,
+          "time": "2026-08-14 22:13:50 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -32.6,
+          "distance_km": 58,
+          "epicenter": {
+            "lat": -8.2393,
+            "lon": 120.1488
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkta",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tkub",
+          "name": "M 5.5 - 62 km ENE of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-14 22:16:59 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -32.6,
+          "distance_km": 81,
+          "epicenter": {
+            "lat": -8.4867,
+            "lon": 121.0158
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkub",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tku7",
+          "name": "M 5.6 - 49 km NNW of Ende, Indonesia",
+          "magnitude": 5.6,
+          "time": "2026-08-14 22:18:07 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -32.6,
+          "distance_km": 115,
+          "epicenter": {
+            "lat": -8.4444,
+            "lon": 121.4566
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tku7",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tkuc",
+          "name": "M 6.1 - 62 km N of Ende, Indonesia",
+          "magnitude": 6.1,
+          "time": "2026-08-14 22:28:37 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -32.4,
+          "distance_km": 118,
+          "epicenter": {
+            "lat": -8.2904,
+            "lon": 121.5625
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkuc",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tkuf",
+          "name": "M 5.5 - 28 km NE of Labuan Bajo, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-14 22:37:17 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -32.2,
+          "distance_km": 71,
+          "epicenter": {
+            "lat": -8.2816,
+            "lon": 120.0343
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkuf",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tlxq",
+          "name": "M 5.5 - 48 km N of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-19 16:17:38 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 81.4,
+          "distance_km": 30,
+          "epicenter": {
+            "lat": -8.1835,
+            "lon": 120.5455
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tlxq",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "magnitude": 5.7,
+          "time": "2026-08-19 22:45:17 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 87.9,
+          "distance_km": 48,
+          "epicenter": {
+            "lat": -8.3418,
+            "lon": 120.5442
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm0u",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tm1j",
+          "name": "M 5.6 - 42 km N of Ruteng, Indonesia",
+          "magnitude": 5.6,
+          "time": "2026-08-20 02:46:58 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 91.9,
+          "distance_km": 36,
+          "epicenter": {
+            "lat": -8.2328,
+            "lon": 120.5308
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tm1j",
+          "has_own_entry": false
+        }
+      ],
       "production": {
-        "status": "not_planned",
-        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-      }
+        "status": "available",
+        "note": "Available in the Production tab"
+      },
+      "included_in": [
+        {
+          "event_id": "us6000tkt2",
+          "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
+          "relation": "aftershock",
+          "datasets": 3
+        },
+        {
+          "event_id": "us6000tm0u",
+          "name": "M 5.7 - 31 km NNE of Ruteng, Indonesia",
+          "relation": "aftershock",
+          "datasets": 1
+        },
+        {
+          "event_id": "us6000tkta",
+          "name": "M 5.9 - 40 km NE of Labuan Bajo, Indonesia",
+          "relation": "aftershock",
+          "datasets": 1
+        }
+      ]
     },
     {
       "event_id": "us6000tlkl",
@@ -838,12 +1211,22 @@
             "post": "restituted"
           },
           "production": {
-            "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+            "status": "available",
+            "event_id": "us6000tkt2",
+            "dataset_id": "m_78_66_km_nnw_of_ende_indonesia-A010",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_78_66_km_nnw_of_ende_indonesia_us6000tkt2/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0/S1-COSEIS_SAR-A-R-010-tops-20260823_20260617-102444-00118E_00009S-PP-4b25-v1_0_0.nc",
+            "same_pair": true,
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
+            "us6000tkt2",
+            "us6000tkta",
             "us6000tkub",
             "us6000tku7",
+            "us6000tkuc",
+            "us6000tkuf",
+            "us6000tl6a",
+            "us6000tlxq",
             "us6000tm0u",
             "us6000tm1j"
           ]
@@ -856,13 +1239,47 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_58_25_km_nne_of_ruteng_indonesia_us6000tm0u",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000tkt2",
       "related_events": [
+        {
+          "event_id": "us6000tkt2",
+          "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
+          "magnitude": 7.8,
+          "time": "2026-08-14 21:58:21 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -120.8,
+          "distance_km": 88,
+          "epicenter": {
+            "lat": -8.3358,
+            "lon": 121.3446
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkt2",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tkta",
+          "name": "M 5.9 - 40 km NE of Labuan Bajo, Indonesia",
+          "magnitude": 5.9,
+          "time": "2026-08-14 22:13:50 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -120.5,
+          "distance_km": 45,
+          "epicenter": {
+            "lat": -8.2393,
+            "lon": 120.1488
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkta",
+          "has_own_entry": true
+        },
         {
           "event_id": "us6000tkub",
           "name": "M 5.5 - 62 km ENE of Ruteng, Indonesia",
           "magnitude": 5.5,
           "time": "2026-08-14 22:16:59 UTC",
-          "relation": "doublet partner",
+          "relation": "aftershock",
           "hours_from_mainshock": -120.5,
           "distance_km": 54,
           "epicenter": {
@@ -878,7 +1295,7 @@
           "name": "M 5.6 - 49 km NNW of Ende, Indonesia",
           "magnitude": 5.6,
           "time": "2026-08-14 22:18:07 UTC",
-          "relation": "doublet partner",
+          "relation": "aftershock",
           "hours_from_mainshock": -120.5,
           "distance_km": 101,
           "epicenter": {
@@ -890,11 +1307,75 @@
           "has_own_entry": false
         },
         {
+          "event_id": "us6000tkuc",
+          "name": "M 6.1 - 62 km N of Ende, Indonesia",
+          "magnitude": 6.1,
+          "time": "2026-08-14 22:28:37 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -120.3,
+          "distance_km": 112,
+          "epicenter": {
+            "lat": -8.2904,
+            "lon": 121.5625
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkuc",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tkuf",
+          "name": "M 5.5 - 28 km NE of Labuan Bajo, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-14 22:37:17 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -120.1,
+          "distance_km": 57,
+          "epicenter": {
+            "lat": -8.2816,
+            "lon": 120.0343
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tkuf",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-16 06:51:46 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -87.9,
+          "distance_km": 48,
+          "epicenter": {
+            "lat": -7.9122,
+            "lon": 120.5641
+          },
+          "depth_km": 11,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tl6a",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000tlxq",
+          "name": "M 5.5 - 48 km N of Ruteng, Indonesia",
+          "magnitude": 5.5,
+          "time": "2026-08-19 16:17:38 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -6.5,
+          "distance_km": 18,
+          "epicenter": {
+            "lat": -8.1835,
+            "lon": 120.5455
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tlxq",
+          "has_own_entry": false
+        },
+        {
           "event_id": "us6000tm1j",
           "name": "M 5.6 - 42 km N of Ruteng, Indonesia",
           "magnitude": 5.6,
           "time": "2026-08-20 02:46:58 UTC",
-          "relation": "doublet partner",
+          "relation": "aftershock",
           "hours_from_mainshock": 4.0,
           "distance_km": 12,
           "epicenter": {
@@ -907,9 +1388,29 @@
         }
       ],
       "production": {
-        "status": "not_planned",
-        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-      }
+        "status": "available",
+        "note": "Available in the Production tab"
+      },
+      "included_in": [
+        {
+          "event_id": "us6000tkt2",
+          "name": "M 7.8 - 66 km NNW of Ende, Indonesia",
+          "relation": "aftershock",
+          "datasets": 2
+        },
+        {
+          "event_id": "us6000tkta",
+          "name": "M 5.9 - 40 km NE of Labuan Bajo, Indonesia",
+          "relation": "aftershock",
+          "datasets": 1
+        },
+        {
+          "event_id": "us6000tl6a",
+          "name": "M 5.5 - 78 km N of Ruteng, Indonesia",
+          "relation": "aftershock",
+          "datasets": 1
+        }
+      ]
     },
     {
       "event_id": "us6000tnbm",
@@ -1152,7 +1653,7 @@
             "dataset_id": "m_77_10_km_wsw_of_pitaloza_arriba_panama-A121",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_77_10_km_wsw_of_pitaloza_arriba_panama_us6000u18k/S1-COSEIS_SAR-A-R-121-tops-20261017_20261005-233056-00081W_00007N-PP-b6e2-v1_0_0/S1-COSEIS_SAR-A-R-121-tops-20261017_20261005-233056-00081W_00007N-PP-b6e2-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000u18k",
@@ -1210,7 +1711,7 @@
             "dataset_id": "m_77_10_km_wsw_of_pitaloza_arriba_panama-D113",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_77_10_km_wsw_of_pitaloza_arriba_panama_us6000u18k/S1-COSEIS_SAR-D-R-113-tops-20261017_20261005-110634-00081W_00006N-PP-0826-v1_0_0/S1-COSEIS_SAR-D-R-113-tops-20261017_20261005-110634-00081W_00006N-PP-0826-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000u18k",
@@ -1314,7 +1815,21 @@
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
-      }
+      },
+      "included_in": [
+        {
+          "event_id": "us6000u18t",
+          "name": "M 5.5 - 1 km E of La Miel, Panama",
+          "relation": "mainshock",
+          "datasets": 1
+        },
+        {
+          "event_id": "us6000u1wn",
+          "name": "M 6.1 - 15 km W of R\u00edo Grande, Panama",
+          "relation": "mainshock",
+          "datasets": 1
+        }
+      ]
     },
     {
       "event_id": "us6000u18t",
@@ -1348,9 +1863,18 @@
             "post": "restituted"
           },
           "production": {
-            "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-          }
+            "status": "available",
+            "event_id": "us6000u18k",
+            "dataset_id": "m_77_10_km_wsw_of_pitaloza_arriba_panama-D011",
+            "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_77_10_km_wsw_of_pitaloza_arriba_panama_us6000u18k/S1-COSEIS_SAR-D-R-011-tops-20261016_20260904-111419-00083W_00007N-PP-2674-v1_0_0/S1-COSEIS_SAR-D-R-011-tops-20261016_20260904-111419-00083W_00007N-PP-2674-v1_0_0.nc",
+            "same_pair": false,
+            "note": "Precise orbits, historic-mode pair 20261016 / 20260904"
+          },
+          "contains_events": [
+            "us6000u18k",
+            "us6000u18t",
+            "us6000u19w"
+          ]
         }
       ],
       "metadata": {
@@ -1360,9 +1884,45 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_55_3_km_sw_of_bajo_corral_panama_us6000u18t",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000u18k",
+      "related_events": [
+        {
+          "event_id": "us6000u18k",
+          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "magnitude": 7.7,
+          "time": "2026-10-09 17:56:05 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -0.4,
+          "distance_km": 49,
+          "epicenter": {
+            "lat": 7.6069,
+            "lon": -80.7566
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000u19w",
+          "name": "M 6.6 - 13 km WSW of R\u00edo Grande, Panama",
+          "magnitude": 6.6,
+          "time": "2026-10-09 20:25:38 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": 2.1,
+          "distance_km": 126,
+          "epicenter": {
+            "lat": 7.676,
+            "lon": -81.4515
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u19w",
+          "has_own_entry": false
+        }
+      ],
       "production": {
-        "status": "not_planned",
-        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+        "status": "available",
+        "note": "Available in the Production tab"
       },
       "included_in": [
         {
@@ -1370,6 +1930,12 @@
           "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
           "relation": "aftershock",
           "datasets": 2
+        },
+        {
+          "event_id": "us6000u1wn",
+          "name": "M 6.1 - 15 km W of R\u00edo Grande, Panama",
+          "relation": "aftershock",
+          "datasets": 1
         }
       ]
     },
@@ -1410,8 +1976,16 @@
             "dataset_id": "m_77_10_km_wsw_of_pitaloza_arriba_panama-D011",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_77_10_km_wsw_of_pitaloza_arriba_panama_us6000u18k/S1-COSEIS_SAR-D-R-011-tops-20261016_20260904-111419-00083W_00007N-PP-2674-v1_0_0/S1-COSEIS_SAR-D-R-011-tops-20261016_20260904-111419-00083W_00007N-PP-2674-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
-          }
+            "note": "Same dates, precise orbits"
+          },
+          "contains_events": [
+            "us6000u18k",
+            "us6000u18t",
+            "us6000u18x",
+            "us6000u19w",
+            "us6000u1cf",
+            "us6000u1wn"
+          ]
         }
       ],
       "metadata": {
@@ -1421,6 +1995,90 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_61_18_km_w_of_rio_grande_panama_us6000u1wn",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000u18k",
+      "related_events": [
+        {
+          "event_id": "us6000u18k",
+          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "magnitude": 7.7,
+          "time": "2026-10-09 17:56:05 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -77.4,
+          "distance_km": 80,
+          "epicenter": {
+            "lat": 7.6069,
+            "lon": -80.7566
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000u18t",
+          "name": "M 5.5 - 1 km E of La Miel, Panama",
+          "magnitude": 5.5,
+          "time": "2026-10-09 18:22:15 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -77.0,
+          "distance_km": 128,
+          "epicenter": {
+            "lat": 7.561,
+            "lon": -80.3171
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18t",
+          "has_own_entry": true
+        },
+        {
+          "event_id": "us6000u18x",
+          "name": "M 5.8 - 4 km W of Flores, Panama",
+          "magnitude": 5.8,
+          "time": "2026-10-09 18:37:45 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -76.7,
+          "distance_km": 115,
+          "epicenter": {
+            "lat": 7.4835,
+            "lon": -80.451
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18x",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000u19w",
+          "name": "M 6.6 - 13 km WSW of R\u00edo Grande, Panama",
+          "magnitude": 6.6,
+          "time": "2026-10-09 20:25:38 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -74.9,
+          "distance_km": 4,
+          "epicenter": {
+            "lat": 7.676,
+            "lon": -81.4515
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u19w",
+          "has_own_entry": false
+        },
+        {
+          "event_id": "us6000u1cf",
+          "name": "M 6.0 - 4 km NNE of La Tronosa, Panama",
+          "magnitude": 6,
+          "time": "2026-10-10 04:14:01 UTC",
+          "relation": "aftershock",
+          "hours_from_mainshock": -67.1,
+          "distance_km": 102,
+          "epicenter": {
+            "lat": 7.4777,
+            "lon": -80.5728
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cf",
+          "has_own_entry": false
+        }
+      ],
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
@@ -1471,7 +2129,7 @@
             "dataset_id": "m_60_127_km_s_of_kokopo_papua_new_guinea-A067",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_60_127_km_s_of_kokopo_papua_new_guinea_us6000u24c/S1-COSEIS_SAR-A-R-067-tops-20261014_20261002-081352-00151E_00007S-PP-7c50-v1_0_0/S1-COSEIS_SAR-A-R-067-tops-20261014_20261002-081352-00151E_00007S-PP-7c50-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           }
         },
         {
@@ -1494,7 +2152,7 @@
             "dataset_id": "m_60_127_km_s_of_kokopo_papua_new_guinea-D016",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_60_127_km_s_of_kokopo_papua_new_guinea_us6000u24c/S1-COSEIS_SAR-D-R-016-tops-20261022_20261010-193209-00150E_00008S-PP-df01-v1_0_0/S1-COSEIS_SAR-D-R-016-tops-20261022_20261010-193209-00150E_00008S-PP-df01-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           }
         }
       ],
@@ -1702,7 +2360,7 @@
             "dataset_id": "m_70_189_km_ene_of_nagqu_china-A070",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-A-R-070-tops-20261107_20261014-114151-00093E_00032N-PP-502f-v1_0_0/S1-COSEIS_SAR-A-R-070-tops-20261107_20261014-114151-00093E_00032N-PP-502f-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1729,7 +2387,7 @@
             "dataset_id": "m_70_189_km_ene_of_nagqu_china-A143",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-A-R-143-tops-20261031_20261019-115004-00091E_00031N-PP-c607-v1_0_0/S1-COSEIS_SAR-A-R-143-tops-20261031_20261019-115004-00091E_00031N-PP-c607-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1756,7 +2414,7 @@
             "dataset_id": "m_70_189_km_ene_of_nagqu_china-D077",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_70_189_km_ene_of_nagqu_china_us6000u43g/S1-COSEIS_SAR-D-R-077-tops-20261107_20261014-234452-00092E_00031N-PP-0a56-v1_0_0/S1-COSEIS_SAR-D-R-077-tops-20261107_20261014-234452-00092E_00031N-PP-0a56-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           },
           "contains_events": [
             "us6000u43g",
@@ -1792,7 +2450,15 @@
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
-      }
+      },
+      "included_in": [
+        {
+          "event_id": "us6000u4ty",
+          "name": "M 5.9 - 214 km ENE of Nagqu, China",
+          "relation": "mainshock",
+          "datasets": 1
+        }
+      ]
     },
     {
       "event_id": "us6000u4bk",
@@ -1937,7 +2603,7 @@
             "dataset_id": "m_61_163_km_nw_of_portolry_vanuatu-A154",
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_61_163_km_nw_of_portolry_vanuatu_us6000u4jb/S1-COSEIS_SAR-A-R-154-tops-20261101_20261020-072149-00165E_00016S-PP-0e2f-v1_0_0/S1-COSEIS_SAR-A-R-154-tops-20261101_20261020-072149-00165E_00016S-PP-0e2f-v1_0_0.nc",
             "same_pair": true,
-            "note": "Same images, precise orbits"
+            "note": "Same dates, precise orbits"
           }
         }
       ],
@@ -1951,7 +2617,15 @@
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
-      }
+      },
+      "included_in": [
+        {
+          "event_id": "us7000tupl",
+          "name": "M 6.0 - 165 km NW of Port-Olry, Vanuatu",
+          "relation": "mainshock",
+          "datasets": 1
+        }
+      ]
     },
     {
       "event_id": "us6000u4ty",
@@ -1986,8 +2660,12 @@
           },
           "production": {
             "status": "not_planned",
-            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
-          }
+            "note": "Not planned: no historic-mode pair on this track"
+          },
+          "contains_events": [
+            "us6000u43g",
+            "us6000u4ty"
+          ]
         }
       ],
       "metadata": {
@@ -1997,9 +2675,29 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_58_209_km_ene_of_nagqu_china_us6000u4ty",
+      "sequence_role": "aftershock",
+      "mainshock_id": "us6000u43g",
+      "related_events": [
+        {
+          "event_id": "us6000u43g",
+          "name": "M 7.0 - 189 km ENE of Nagqu, China",
+          "magnitude": 7,
+          "time": "2026-10-22 14:33:40 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -68.9,
+          "distance_km": 26,
+          "epicenter": {
+            "lat": 32.3376,
+            "lon": 93.7837
+          },
+          "depth_km": 18,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g",
+          "has_own_entry": true
+        }
+      ],
       "production": {
         "status": "not_planned",
-        "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+        "note": "Not planned: no historic-mode pair on this track"
       },
       "included_in": [
         {
@@ -2135,7 +2833,11 @@
             "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/HISTORIC_EVENTS/2026/m_60_164_km_nw_of_portolry_vanuatu_us7000tupl/S1-COSEIS_SAR-A-R-154-tops-20261113_20261101-072148-00165E_00016S-PP-0719-v1_0_0/S1-COSEIS_SAR-A-R-154-tops-20261113_20261101-072148-00165E_00016S-PP-0719-v1_0_0.nc",
             "same_pair": false,
             "note": "Precise orbits, historic-mode pair 20261113 / 20261101"
-          }
+          },
+          "contains_events": [
+            "us6000u4jb",
+            "us7000tupl"
+          ]
         }
       ],
       "metadata": {
@@ -2145,6 +2847,26 @@
       },
       "has_model": false,
       "folder": "URGENT_RESPONSE/2026/m_60_165_km_nw_of_portolry_vanuatu_us7000tupl",
+      "sequence_role": "doublet partner",
+      "mainshock_id": "us6000u4jb",
+      "related_events": [
+        {
+          "event_id": "us6000u4jb",
+          "name": "M 6.1 - 163 km NW of Port-Olry, Vanuatu",
+          "magnitude": 6.1,
+          "time": "2026-10-24 02:35:57 UTC",
+          "relation": "mainshock",
+          "hours_from_mainshock": -201.2,
+          "distance_km": 10,
+          "epicenter": {
+            "lat": -14.1107,
+            "lon": 165.8938
+          },
+          "depth_km": 10,
+          "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4jb",
+          "has_own_entry": true
+        }
+      ],
       "production": {
         "status": "available",
         "note": "Available in the Production tab"
@@ -2465,7 +3187,7 @@
   "total_datasets": 61,
   "production_counts": {
     "pending": 0,
-    "available": 18,
-    "not_planned": 43
+    "available": 23,
+    "not_planned": 38
   }
 }

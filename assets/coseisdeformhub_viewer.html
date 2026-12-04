@@ -1561,7 +1561,10 @@
 
         // Earthquake sequences. An event's products can also contain other earthquakes (catalog.json
         // related_events: doublet partner, foreshock or aftershock, relative to the event), and each
-        // dataset lists the ones its interferogram contains (contains_events).
+        // dataset lists the ones its interferogram contains (contains_events). When a larger
+        // earthquake is inside an event's products (possible in the urgent catalog), the event has a
+        // sequence_role (its relation to that mainshock) and its related_events relate to the
+        // mainshock, which is listed with the relation "mainshock".
         let relatedMarkers = [];
         let highlightedRelatedId = null;  // the related earthquake chosen in the dropdown or panel
         let relatedIndex = new Map();     // related event id -> [{ event, rel }] of the events containing it
@@ -1601,12 +1604,15 @@
                 const n = rel.filter(r => r.relation === kind).length;
                 if (n) parts.push(`${n} ${kind}${n > 1 ? 's' : ''}`);
             }
-            return `with ${parts.join(', ')}`;
+            const main = ev.sequence_role && rel.find(r => r.relation === 'mainshock');
+            const head = main ? `${RELATION_STYLE[ev.sequence_role].short} of M${fmtMag(main.magnitude)}` : '';
+            return [head, parts.length ? `with ${parts.join(', ')}` : ''].filter(Boolean).join(', ');
         }
 
         // The mainshock and its related earthquakes, in time order, each with how many tracks contain it
         function sequenceMembers(ev) {
-            const main = { event_id: ev.event_id, name: ev.location, magnitude: ev.magnitude, relation: 'mainshock',
+            const main = { event_id: ev.event_id, name: ev.location, magnitude: ev.magnitude,
+                           relation: ev.sequence_role || 'mainshock', self: true,
                            hours_from_mainshock: 0, distance_km: 0, epicenter: ev.epicenter, has_own_entry: true };
             return [main, ...(ev.related_events || [])]
                 .map(m => ({ ...m, tracks: ev.datasets.filter(d => (d.contains_events || [ev.event_id]).includes(m.event_id)).length }))
@@ -2189,14 +2195,14 @@
                 const rows = sequenceMembers(currentEvent).map(m => {
                     const style = RELATION_STYLE[m.relation];
                     const inTrack = datasetContains(currentDataset, m.event_id);
-                    const sub = m.relation === 'mainshock'
+                    const sub = m.self
                         ? `${style.label} · this event · in ${m.tracks}/${n} tracks`
                         : `${style.label} · ${formatOffset(m.hours_from_mainshock)} · ${m.distance_km} km away · in ${m.tracks}/${n} tracks`;
-                    const own = m.relation !== 'mainshock' && m.has_own_entry
+                    const own = !m.self && m.has_own_entry
                         ? ` · <a href="#" onclick="event.stopPropagation(); goToCOSEISEvent('${m.event_id}'); return false;">its own products</a>` : '';
                     const cls = ['seq-row', m.event_id === highlightedRelatedId ? 'highlight' : '', inTrack ? '' : 'absent'].join(' ');
                     return `
-                        <div class="${cls}" onclick="selectRelated('${m.relation === 'mainshock' ? '' : m.event_id}')"
+                        <div class="${cls}" onclick="selectRelated('${m.self ? '' : m.event_id}')"
                              title="${m.note ? m.note.replace(/"/g, '&quot;') : 'Show on the map'}">
                             <span class="seq-icon">${relationIcon(m.relation)}</span>
                             <span class="seq-text">
@@ -2249,6 +2255,14 @@
             map.easeTo({ center: [target.epicenter.lon, target.epicenter.lat], duration: 800 });
         }
 
+        // " of M7.0" (relative to the selected event), or relative to the mainshock of its sequence
+        function relatedOf(rel) {
+            if (!currentEvent.sequence_role) return ` of M${fmtMag(currentEvent.magnitude)}`;
+            if (rel.relation === 'mainshock') return ' of this sequence';
+            const main = currentEvent.related_events.find(r => r.relation === 'mainshock');
+            return ` of the M${fmtMag(main.magnitude)} mainshock`;
+        }
+
         // Markers for the related earthquakes; faded where the selected track does not contain one.
         function drawRelatedMarkers() {
             relatedMarkers.forEach(m => m.remove());
@@ -2261,7 +2275,7 @@
                 el.className = 'related-marker' + (inTrack ? '' : ' absent') + (big ? ' highlight' : '');
                 el.innerHTML = `${relationIcon(rel.relation, big ? 22 : 16)}<span class="related-label">M${fmtMag(rel.magnitude)}</span>`;
                 const popup = new maplibregl.Popup({ offset: 10 }).setHTML(
-                    `<strong>${rel.name}</strong><br>${RELATION_STYLE[rel.relation].label} of M${fmtMag(currentEvent.magnitude)}, `
+                    `<strong>${rel.name}</strong><br>${RELATION_STYLE[rel.relation].label}${relatedOf(rel)}, `
                     + `${formatOffset(rel.hours_from_mainshock)}, ${rel.distance_km} km away<br>`
                     + (inTrack ? 'Contained in this track' : '<span style="color:#c92a2a">Not in this track</span>')
                     + (rel.note ? `<br><span style="color: var(--text-muted); font-size: 11px;">${rel.note}</span>` : '')
@@ -2378,8 +2392,9 @@
             return `
                 <div class="cross-link">
                     <span class="info-label">Urgent-response version${urgent.length > 1 ? 's' : ''} (restituted orbits)</span>
-                    ${urgent.map(u => `<span>${u.same ? 'Same images' : `Other pair, ${u.dates}`} ·
-                        <a href="${setLink(true, u.event_id, u.dataset_id)}">open in the Urgent response tab</a></span>`).join('')}
+                    ${urgent.map(u => `<span>${u.same ? 'Same dates' : `Other pair, ${u.dates}`} ·
+                        <a href="${setLink(true, u.event_id, u.dataset_id)}">${urgent.length > 1
+                            ? `made for ${escapeHtml(u.name)}` : 'open in the Urgent response tab'}</a></span>`).join('')}
                 </div>`;
         }
 
@@ -2391,7 +2406,7 @@
                 const p = d.production;
                 if (p && p.status === 'available' && p.event_id === eventId && p.dataset_id === datasetId) {
                     out.push({ event_id: ev.event_id, dataset_id: d.dataset_id, same: p.same_pair,
-                               dates: d.date_range.replace(' - ', ' / ') });
+                               dates: d.date_range.replace(' - ', ' / '), name: ev.location });
                 }
             }));
             return out;
@@ -2594,7 +2609,9 @@
                 .setLngLat([currentEvent.epicenter.lon, currentEvent.epicenter.lat])
                 .setPopup(new maplibregl.Popup({ offset: 10 }).setHTML(
                     `<strong>${currentEvent.name}</strong><br>M${currentEvent.magnitude}<br>${currentEvent.date}`
-                    + (currentEvent.related_events ? `<br>Mainshock, ${sequenceSummary(currentEvent)}` : '')
+                    + (currentEvent.related_events ? `<br>${currentEvent.sequence_role
+                        ? sequenceSummary(currentEvent).replace(/^./, c => c.toUpperCase())
+                        : `Mainshock, ${sequenceSummary(currentEvent)}`}` : '')
                 ))
                 .addTo(map);
             drawRelatedMarkers();
