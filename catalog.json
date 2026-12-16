@@ -10165,7 +10165,7 @@
           "event_id": "ci38457511",
           "name": "M 7.1 - Ridgecrest Earthquake Sequence",
           "relation": "foreshock",
-          "datasets": 3
+          "datasets": 2
         }
       ]
     },

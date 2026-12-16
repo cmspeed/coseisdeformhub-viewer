@@ -1618,13 +1618,13 @@
     },
     {
       "event_id": "us6000u18k",
-      "name": "2026 M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+      "name": "2026 M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
       "magnitude": 7.7,
       "date": "2026-10-09",
-      "location": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+      "location": "M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
       "epicenter": {
-        "lat": 7.6069,
-        "lon": -80.7566
+        "lat": 7.5803,
+        "lon": -80.7906
       },
       "bounds": {
         "lon_min": -83.082460377,
@@ -1738,7 +1738,7 @@
           "time": "2026-10-09 18:22:15 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 0.4,
-          "distance_km": 49,
+          "distance_km": 52,
           "epicenter": {
             "lat": 7.561,
             "lon": -80.3171
@@ -1754,7 +1754,7 @@
           "time": "2026-10-09 18:37:45 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 0.7,
-          "distance_km": 36,
+          "distance_km": 39,
           "epicenter": {
             "lat": 7.4835,
             "lon": -80.451
@@ -1770,7 +1770,7 @@
           "time": "2026-10-09 20:25:38 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 2.5,
-          "distance_km": 77,
+          "distance_km": 74,
           "epicenter": {
             "lat": 7.676,
             "lon": -81.4515
@@ -1781,15 +1781,15 @@
         },
         {
           "event_id": "us6000u1cf",
-          "name": "M 6.0 - 4 km NNE of La Tronosa, Panama",
+          "name": "M 6.0 - 7 km NNE of La Tronosa, Panama",
           "magnitude": 6,
           "time": "2026-10-10 04:14:01 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 10.3,
-          "distance_km": 25,
+          "distance_km": 28,
           "epicenter": {
-            "lat": 7.4777,
-            "lon": -80.5728
+            "lat": 7.4977,
+            "lon": -80.5552
           },
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cf",
@@ -1802,7 +1802,7 @@
           "time": "2026-10-12 23:20:36 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 77.4,
-          "distance_km": 80,
+          "distance_km": 76,
           "epicenter": {
             "lat": 7.7098,
             "lon": -81.4715
@@ -1889,15 +1889,15 @@
       "related_events": [
         {
           "event_id": "us6000u18k",
-          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "name": "M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
           "magnitude": 7.7,
           "time": "2026-10-09 17:56:05 UTC",
           "relation": "mainshock",
           "hours_from_mainshock": -0.4,
-          "distance_km": 49,
+          "distance_km": 52,
           "epicenter": {
-            "lat": 7.6069,
-            "lon": -80.7566
+            "lat": 7.5803,
+            "lon": -80.7906
           },
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
@@ -1927,7 +1927,7 @@
       "included_in": [
         {
           "event_id": "us6000u18k",
-          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "name": "M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
           "relation": "aftershock",
           "datasets": 2
         },
@@ -2000,15 +2000,15 @@
       "related_events": [
         {
           "event_id": "us6000u18k",
-          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "name": "M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
           "magnitude": 7.7,
           "time": "2026-10-09 17:56:05 UTC",
           "relation": "mainshock",
           "hours_from_mainshock": -77.4,
-          "distance_km": 80,
+          "distance_km": 76,
           "epicenter": {
-            "lat": 7.6069,
-            "lon": -80.7566
+            "lat": 7.5803,
+            "lon": -80.7906
           },
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u18k",
@@ -2064,15 +2064,15 @@
         },
         {
           "event_id": "us6000u1cf",
-          "name": "M 6.0 - 4 km NNE of La Tronosa, Panama",
+          "name": "M 6.0 - 7 km NNE of La Tronosa, Panama",
           "magnitude": 6,
           "time": "2026-10-10 04:14:01 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": -67.1,
-          "distance_km": 102,
+          "distance_km": 104,
           "epicenter": {
-            "lat": 7.4777,
-            "lon": -80.5728
+            "lat": 7.4977,
+            "lon": -80.5552
           },
           "depth_km": 10,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u1cf",
@@ -2086,7 +2086,7 @@
       "included_in": [
         {
           "event_id": "us6000u18k",
-          "name": "M 7.7 - 10 km WSW of Pitaloza Arriba, Panama",
+          "name": "M 7.7 - 15 km WSW of Pitaloza Arriba, Panama",
           "relation": "aftershock",
           "datasets": 1
         }
@@ -2344,13 +2344,13 @@
     },
     {
       "event_id": "us6000u43g",
-      "name": "2026 M 7.0 - 189 km ENE of Nagqu, China",
+      "name": "2026 M 7.0 - 192 km ENE of Nagqu, China",
       "magnitude": 7,
       "date": "2026-10-22",
-      "location": "M 7.0 - 189 km ENE of Nagqu, China",
+      "location": "M 7.0 - 192 km ENE of Nagqu, China",
       "epicenter": {
-        "lat": 32.3376,
-        "lon": 93.7837
+        "lat": 32.3547,
+        "lon": 93.8178
       },
       "bounds": {
         "lon_min": 91.173650939,
@@ -2456,7 +2456,7 @@
           "time": "2026-10-25 11:25:57 UTC",
           "relation": "aftershock",
           "hours_from_mainshock": 68.9,
-          "distance_km": 26,
+          "distance_km": 22,
           "epicenter": {
             "lat": 32.4675,
             "lon": 94.0105
@@ -2640,7 +2640,7 @@
       "included_in": [
         {
           "event_id": "us7000tupl",
-          "name": "M 6.0 - 165 km NW of Port-Olry, Vanuatu",
+          "name": "M 6.0 - 164 km NW of Port-Olry, Vanuatu",
           "relation": "mainshock",
           "datasets": 1
         }
@@ -2699,15 +2699,15 @@
       "related_events": [
         {
           "event_id": "us6000u43g",
-          "name": "M 7.0 - 189 km ENE of Nagqu, China",
+          "name": "M 7.0 - 192 km ENE of Nagqu, China",
           "magnitude": 7,
           "time": "2026-10-22 14:33:40 UTC",
           "relation": "mainshock",
           "hours_from_mainshock": -68.9,
-          "distance_km": 26,
+          "distance_km": 22,
           "epicenter": {
-            "lat": 32.3376,
-            "lon": 93.7837
+            "lat": 32.3547,
+            "lon": 93.8178
           },
           "depth_km": 18,
           "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u43g",
@@ -2721,7 +2721,7 @@
       "included_in": [
         {
           "event_id": "us6000u43g",
-          "name": "M 7.0 - 189 km ENE of Nagqu, China",
+          "name": "M 7.0 - 192 km ENE of Nagqu, China",
           "relation": "aftershock",
           "datasets": 3
         }
@@ -2729,13 +2729,13 @@
     },
     {
       "event_id": "us7000ttw5",
-      "name": "2026 M 5.7 - 82 km NE of Kiunga, Papua New Guinea",
+      "name": "2026 M 5.7 - 91 km NE of Kiunga, Papua New Guinea",
       "magnitude": 5.7,
       "date": "2026-10-29",
-      "location": "M 5.7 - 82 km NE of Kiunga, Papua New Guinea",
+      "location": "M 5.7 - 91 km NE of Kiunga, Papua New Guinea",
       "epicenter": {
-        "lat": -5.6991,
-        "lon": 141.9018
+        "lat": -5.6555,
+        "lon": 141.9767
       },
       "bounds": {
         "lon_min": 140.21486208299999,
@@ -2816,13 +2816,13 @@
     },
     {
       "event_id": "us7000tupl",
-      "name": "2026 M 6.0 - 165 km NW of Port-Olry, Vanuatu",
+      "name": "2026 M 6.0 - 164 km NW of Port-Olry, Vanuatu",
       "magnitude": 6,
       "date": "2026-11-01",
-      "location": "M 6.0 - 165 km NW of Port-Olry, Vanuatu",
+      "location": "M 6.0 - 164 km NW of Port-Olry, Vanuatu",
       "epicenter": {
-        "lat": -14.1689,
-        "lon": 165.8242
+        "lat": -14.1881,
+        "lon": 165.8237
       },
       "bounds": {
         "lon_min": 165.194860467,
@@ -2860,7 +2860,7 @@
         }
       ],
       "metadata": {
-        "depth_km": 10,
+        "depth_km": 12,
         "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tupl",
         "pager_alert": "green"
       },
@@ -2876,7 +2876,7 @@
           "time": "2026-10-24 02:35:57 UTC",
           "relation": "mainshock",
           "hours_from_mainshock": -201.2,
-          "distance_km": 10,
+          "distance_km": 11,
           "epicenter": {
             "lat": -14.1107,
             "lon": 165.8938
@@ -2893,13 +2893,13 @@
     },
     {
       "event_id": "us7000ty1a",
-      "name": "2026 M 5.8 - 79 km WSW of Changuillo, Peru",
+      "name": "2026 M 5.8 - 87 km WSW of Changuillo, Peru",
       "magnitude": 5.8,
       "date": "2026-11-13",
-      "location": "M 5.8 - 79 km WSW of Changuillo, Peru",
+      "location": "M 5.8 - 87 km WSW of Changuillo, Peru",
       "epicenter": {
-        "lat": -14.9934,
-        "lon": -75.8807
+        "lat": -15.016,
+        "lon": -75.9527
       },
       "bounds": {
         "lon_min": -77.867461805,
@@ -2986,7 +2986,7 @@
         }
       ],
       "metadata": {
-        "depth_km": 10,
+        "depth_km": 14,
         "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000ty1a",
         "pager_alert": "green"
       },
@@ -2999,13 +2999,13 @@
     },
     {
       "event_id": "us7000tyek",
-      "name": "2026 M 5.5 - 9 km E of Union, Philippines",
+      "name": "2026 M 5.5 - 17 km E of Pilar, Philippines",
       "magnitude": 5.5,
       "date": "2026-11-15",
-      "location": "M 5.5 - 9 km E of Union, Philippines",
+      "location": "M 5.5 - 17 km E of Pilar, Philippines",
       "epicenter": {
-        "lat": 9.7595,
-        "lon": 126.2
+        "lat": 9.8669,
+        "lon": 126.2599
       },
       "bounds": {
         "lon_min": 124.773750619,
@@ -3054,7 +3054,7 @@
         }
       ],
       "metadata": {
-        "depth_km": 10,
+        "depth_km": 35,
         "usgs_event_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyek",
         "pager_alert": "green"
       },
