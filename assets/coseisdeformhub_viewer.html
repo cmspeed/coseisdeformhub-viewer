@@ -1116,7 +1116,7 @@
                 </div>
                 <p>One Stop Shop of Coseismic Displacement Products</p>
                 <div class="set-tabs" role="tablist" aria-label="Product set">
-                    <a class="set-tab" id="tab-production" role="tab" aria-selected="true">Production</a>
+                    <a class="set-tab" id="tab-production" role="tab" aria-selected="true">Archive</a>
                     <a class="set-tab urgent" id="tab-urgent" role="tab" aria-selected="false">Urgent response</a>
                 </div>
             </div>
@@ -1124,8 +1124,8 @@
             <div id="sidebar-scroll">
                 <div class="urgent-note" id="urgent-note" hidden>
                     Urgent-response products are made within hours of the first post-event images, with
-                    restituted orbits. They are preliminary: where a production product (precise orbits)
-                    exists, use the Production tab.
+                    restituted orbits. They are preliminary: where an archive product (precise orbits)
+                    exists, use the Archive tab.
                 </div>
                 <!-- Event Selection -->
                 <div class="section">
@@ -1517,9 +1517,9 @@
 
         // Production status of an urgent-response event or dataset
         const PRODUCTION_STATUS = {
-            pending: { label: 'Production pending', short: 'pending', color: '#ff922b' },
-            available: { label: 'Production available', short: 'available', color: '#4dabf7' },
-            not_planned: { label: 'No production planned', short: 'not planned', color: '#adb5bd' },
+            pending: { label: 'Archive version pending', short: 'pending', color: '#ff922b' },
+            available: { label: 'Archive version available', short: 'available', color: '#4dabf7' },
+            not_planned: { label: 'No archive version planned', short: 'not planned', color: '#adb5bd' },
         };
 
         // Link to an event (and dataset) in either tab
@@ -1888,7 +1888,7 @@
                     document.getElementById('stat-dataset-label').textContent = 'Urgent-response datasets';
                     document.getElementById('stat-pager-count').innerHTML = keys
                         .map(k => `<span style="color: ${PRODUCTION_STATUS[k].color};">${n[k]}</span>`).join(pagerSlash);
-                    document.getElementById('stat-pager-label').innerHTML = 'Production (' + keys
+                    document.getElementById('stat-pager-label').innerHTML = 'Archive (' + keys
                         .map(k => `<span style="color: ${PRODUCTION_STATUS[k].color};">${PRODUCTION_STATUS[k].short}</span>`)
                         .join('/') + ')';
                     drawUrgentEvents();
@@ -1946,7 +1946,7 @@
                     option.value = e.event_id;
                     const n = (e.related_events || []).length;
                     const notes = [n ? `sequence of ${n + 1}` : '',
-                                   e.production ? `production ${PRODUCTION_STATUS[e.production.status].short}` : '']
+                                   e.production ? `archive ${PRODUCTION_STATUS[e.production.status].short}` : '']
                         .filter(Boolean);
                     option.textContent = `M${fmtMag(e.magnitude)} ${placeOf(e)} · ${fmtDay(e.date, withYear)}`
                         + (notes.length ? ` · ${notes.join(' · ')}` : '');
@@ -2222,7 +2222,7 @@
                 ` : ''}
                 ${currentEvent.production ? `
                 <div class="info-row">
-                    <span class="info-label">Production</span>
+                    <span class="info-label">Archive</span>
                     <span class="info-value"><span class="prod-chip ${currentEvent.production.status}">${PRODUCTION_STATUS[currentEvent.production.status].label}</span></span>
                 </div>
                 <div style="font-size: 11px; color: var(--text-muted); text-align: right;">${escapeHtml(currentEvent.production.note)}</div>
@@ -2424,10 +2424,10 @@
                 const p = currentDataset.production;
                 if (!p) return '';
                 const link = p.status === 'available'
-                    ? `<a href="${setLink(false, p.event_id, p.dataset_id)}">Open in the Production tab</a>` : '';
+                    ? `<a href="${setLink(false, p.event_id, p.dataset_id)}">Open in the Archive tab</a>` : '';
                 return `
                     <div class="cross-link">
-                        <span class="info-label">Production version <span class="prod-chip ${p.status}" style="margin-left: 4px;">${PRODUCTION_STATUS[p.status].short}</span></span>
+                        <span class="info-label">Archive version <span class="prod-chip ${p.status}" style="margin-left: 4px;">${PRODUCTION_STATUS[p.status].short}</span></span>
                         <span>${escapeHtml(p.note)}</span>
                         ${link}
                     </div>`;

@@ -176,7 +176,7 @@ def main() -> int:
         elif q["status"] in ("pending", "failed"):
             prod = {"status": "pending", "note": "Waiting for precise orbits (about 3 weeks after the post-event image)"}
         elif q["status"] == "done":  # made, but not in catalog.json yet
-            prod = {"status": "pending", "note": "Made; not in the Production tab yet"}
+            prod = {"status": "pending", "note": "Made; not in the Archive tab yet"}
         else:
             infos = [usgs_event(c, cache) for c in contained]
             if max(x["mag"] for x in infos) < MIN_MAG:
@@ -211,7 +211,7 @@ def main() -> int:
 
     rank = {"pending": 0, "available": 1, "not_planned": 2}
     notes = {"pending": "Pending: made once precise orbits exist, about 3 weeks after each post-event image",
-             "available": "Available in the Production tab", "not_planned": None}
+             "available": "Available in the Archive tab", "not_planned": None}
     out = []
     for eid, ev in events.items():
         main_q = usgs_event(eid, cache)
