@@ -2180,7 +2180,7 @@
       },
       "bounds": {
         "lon_min": -158.449305115,
-        "lon_max": -147.70985607900002,
+        "lon_max": -147.47402255699998,
         "lat_min": 61.972458689,
         "lat_max": 65.921626915
       },
@@ -2197,6 +2197,25 @@
           "product": "S1-COSEIS_SAR_UR-A-R-036-tops-20261018_20261006-035313-00158W_00062N-PP-09b1-v1_0_0",
           "orbits": {
             "pre": "restituted",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        },
+        {
+          "dataset_id": "m_56_43_km_nnw_of_lake_minchumina_alaska-A065",
+          "name": "Ascending Track 065",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_56_43_km_nnw_of_lake_minchumina_alaska_aka2026ukynnb/S1-COSEIS_SAR_UR-A-R-065-tops-20261207_20260902-033625-00153W_00062N-PP-b9bf-v1_0_0/S1-COSEIS_SAR_UR-A-R-065-tops-20261207_20260902-033625-00153W_00062N-PP-b9bf-v1_0_0.nc",
+          "satellite": "Sentinel-1C_Sentinel-1C",
+          "track": "065",
+          "orbit_direction": "ascending",
+          "date_range": "20261207 - 20260902",
+          "description": "Ascending Track 065",
+          "product": "S1-COSEIS_SAR_UR-A-R-065-tops-20261207_20260902-033625-00153W_00062N-PP-b9bf-v1_0_0",
+          "orbits": {
+            "pre": "precise",
             "post": "restituted"
           },
           "production": {
@@ -3151,6 +3170,25 @@
           }
         },
         {
+          "dataset_id": "m_59_238_km_sw_of_yanglong_china-D004",
+          "name": "Descending Track 004",
+          "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-D-R-004-tops-20261208_20261114-233527-00095E_00035N-PP-c106-v1_0_0/S1-COSEIS_SAR_UR-D-R-004-tops-20261208_20261114-233527-00095E_00035N-PP-c106-v1_0_0.nc",
+          "satellite": "Sentinel-1D_Sentinel-1D",
+          "track": "004",
+          "orbit_direction": "descending",
+          "date_range": "20261208 - 20261114",
+          "description": "Descending Track 004",
+          "product": "S1-COSEIS_SAR_UR-D-R-004-tops-20261208_20261114-233527-00095E_00035N-PP-c106-v1_0_0",
+          "orbits": {
+            "pre": "precise",
+            "post": "restituted"
+          },
+          "production": {
+            "status": "not_planned",
+            "note": "Not planned: below the archive's criteria (M 6.0 or larger)"
+          }
+        },
+        {
           "dataset_id": "m_59_238_km_sw_of_yanglong_china-D077",
           "name": "Descending Track 077",
           "url": "https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/URGENT_RESPONSE/2026/m_59_238_km_sw_of_yanglong_china_us6000ucly/S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0/S1-COSEIS_SAR_UR-D-R-077-tops-20261201_20261119-234336-00093E_00035N-PP-6f16-v1_0_0.nc",
@@ -3184,10 +3222,10 @@
     }
   ],
   "total_events": 27,
-  "total_datasets": 61,
+  "total_datasets": 63,
   "production_counts": {
     "pending": 0,
     "available": 23,
-    "not_planned": 38
+    "not_planned": 40
   }
 }
