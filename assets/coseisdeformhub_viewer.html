@@ -2216,9 +2216,11 @@
                     <div class="seq-box">
                         <div class="seq-title">Earthquakes in these products</div>
                         ${rows}
-                        <div class="seq-foot">Each interferogram contains all deformation between its two dates, so
-                            these earthquakes cannot be separated in it. A track can miss one when its
-                            dates or footprint do not span it.</div>
+                        <div class="seq-foot">Each interferogram captures the cumulative deformation between its
+                            reference and secondary acquisition dates. If the mainshock, foreshocks, and
+                            aftershocks occur within this interval, their individual deformation contributions
+                            cannot be distinguished from a single interferogram. A given track may not capture
+                            certain events due to its temporal or spatial coverage.</div>
                     </div>`;
             }
             (currentEvent.included_in || []).forEach(inc => {
