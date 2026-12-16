@@ -1623,6 +1623,37 @@
             return !ds || !ds.contains_events || ds.contains_events.includes(eventId);
         }
 
+        // The dropdown groups sequences: an event of the catalog (with products of its own) that is a
+        // foreshock, aftershock or doublet partner inside the products of a top-level event gets an
+        // indented row right under that event instead of a row of its own by date. Earthquakes without
+        // products of their own are only in the sidebar.
+        // nestedUnder: event id -> { id, relation } of the top-level event whose products contain it.
+        // Decided largest first (ties: the later one), so a mainshock is placed before its sequence.
+        let nestedUnder = new Map();
+        function computeNestedEvents() {
+            nestedUnder = new Map();
+            const order = [...fullCatalog.events].sort((a, b) =>
+                (b.magnitude - a.magnitude) || (b.date || '').localeCompare(a.date || ''));
+            const listed = new Set();
+            for (const e of order) {
+                const box = (relatedIndex.get(e.event_id) || [])
+                    .find(x => x.rel.relation !== 'mainshock' && listed.has(x.event.event_id));
+                if (box) nestedUnder.set(e.event_id, { id: box.event.event_id, relation: box.rel.relation });
+                else listed.add(e.event_id);
+            }
+        }
+
+        // The indented row of an event nested under its mainshock
+        function nestedOption(e) {
+            const m = nestedUnder.get(e.event_id);
+            const container = fullCatalog.events.find(x => x.event_id === m.id);
+            const option = document.createElement('option');
+            option.value = e.event_id;
+            const depth = e.metadata && e.metadata.depth_km != null ? ` (depth=${e.metadata.depth_km}km)` : '';
+            option.textContent = `      ↳ ${e.name}${depth} · ${RELATION_STYLE[m.relation].short} of M${fmtMag(container.magnitude)}`;
+            return option;
+        }
+
         // Basemap tile URLs
         const basemapTiles = {
             'light': {
@@ -1870,14 +1901,15 @@
                     if (!relatedIndex.has(rel.event_id)) relatedIndex.set(rel.event_id, []);
                     relatedIndex.get(rel.event_id).push({ event: ev, rel });
                 }));
+                computeNestedEvents();
 
                 const events = fullCatalog.events
+                    .filter(e => !nestedUnder.has(e.event_id))
                     .map(e => ({
                         event_id: e.event_id, name: e.name, date: e.date,
                         depth_km: e.metadata ? e.metadata.depth_km : null,
                         summary: [sequenceSummary(e), e.production ? `production ${PRODUCTION_STATUS[e.production.status].short}` : '']
-                            .filter(Boolean).join(' · '),
-                        related: e.related_events || []
+                            .filter(Boolean).join(' · ')
                     }))
                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
@@ -1895,31 +1927,21 @@
                     ? `${event.name} (depth=${event.depth_km}km)`
                     : event.name) + (event.summary ? ` · ${event.summary}` : '');
 
-                // A related earthquake (doublet partner, foreshock, aftershock) gets its own row right
-                // under the event whose products contain it; its value is "<event id>#<related id>".
-                const relatedOption = (event, rel) => {
-                    const option = document.createElement('option');
-                    option.value = `${event.event_id}#${rel.event_id}`;
-                    option.textContent = `   ↳ ${rel.name} — ${RELATION_STYLE[rel.relation].short}, `
-                        + `${formatOffset(rel.hours_from_mainshock)}; in this event's products`;
-                    option.style.color = '#6c757d';
-                    return option;
-                };
-
                 // Featured events (PAGER red-alert) pinned right below the default
                 // option in FEATURED_EVENT_IDS order, then a separator, then the
-                // rest sorted by date as usual. A featured earthquake that is only inside another
-                // event's products (e.g. a doublet partner) is listed as that related row.
+                // rest sorted by date as usual. A featured earthquake that is inside another event's
+                // products (e.g. a doublet partner) is represented by that event's row.
                 const featuredById = new Map(events.map(e => [e.event_id, e]));
-                const featured = FEATURED_EVENT_IDS.map(id => featuredById.get(id)
-                    || (relatedIndex.get(id) || []).map(x => ({ related_row: x }))[0]).filter(Boolean);
+                const featuredIds = FEATURED_EVENT_IDS.map(id => {
+                    if (featuredById.has(id)) return id;
+                    if (nestedUnder.has(id)) return nestedUnder.get(id).id;
+                    const containing = relatedIndex.get(id) || [];
+                    return containing.length ? containing[0].event.event_id : null;
+                });
+                const featured = [...new Set(featuredIds)].map(id => featuredById.get(id)).filter(Boolean);
 
                 if (featured.length) {
                     featured.forEach(event => {
-                        if (event.related_row) {
-                            select.appendChild(relatedOption(event.related_row.event, event.related_row.rel));
-                            return;
-                        }
                         const option = document.createElement('option');
                         option.value = event.event_id;
                         option.textContent = eventLabel(event);
@@ -1933,18 +1955,25 @@
                     select.appendChild(separator);
                 }
 
+                const nested = new Map();  // top-level event id -> its nested events, by date
+                fullCatalog.events.filter(e => nestedUnder.has(e.event_id))
+                    .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+                    .forEach(e => {
+                        const id = nestedUnder.get(e.event_id).id;
+                        if (!nested.has(id)) nested.set(id, []);
+                        nested.get(id).push(e);
+                    });
+
                 events.forEach(event => {
                     const option = document.createElement('option');
                     option.value = event.event_id;
                     option.textContent = eventLabel(event);
-                    if (event.event_id === currentEventId) {
-                        option.selected = true;
-                    }
                     select.appendChild(option);
-                    event.related.forEach(rel => select.appendChild(relatedOption(event, rel)));
+                    (nested.get(event.event_id) || []).forEach(e => select.appendChild(nestedOption(e)));
                 });
 
                 if (currentEventId) {
+                    select.value = currentEventId;
                     await onEventChange();
                 } else {
                     // Show default state for "All Earthquake Events"
@@ -2030,14 +2059,18 @@
         // Jump from a live USGS earthquake marker straight to its matching
         // ARIA COSEIS event in the Earthquake Event dropdown, if one exists.
         // relatedId: a related earthquake inside that event's products, to highlight.
+        let pendingRelatedId = null;  // a related earthquake to highlight once the event is shown
         function goToCOSEISEvent(eventId, relatedId) {
-            document.getElementById('event-select').value = relatedId ? `${eventId}#${relatedId}` : eventId;
+            document.getElementById('event-select').value = eventId;
+            pendingRelatedId = relatedId || null;
             onEventChange();
         }
 
         async function onEventChange() {
             const select = document.getElementById('event-select');
-            const [eventId, relatedId] = select.value.split('#');
+            const eventId = select.value;
+            const relatedId = pendingRelatedId;
+            pendingRelatedId = null;
             const changed = eventId !== currentEventId;
             currentEventId = eventId;
             highlightedRelatedId = relatedId || null;
@@ -2238,8 +2271,6 @@
         // Highlight a related earthquake (or none: the mainshock) and show it on the map.
         function selectRelated(eventId) {
             highlightedRelatedId = eventId || null;
-            const select = document.getElementById('event-select');
-            select.value = eventId ? `${currentEventId}#${eventId}` : currentEventId;
             updateEventInfo();
             updateDatasetInfo();
             drawRelatedMarkers();
