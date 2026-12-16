@@ -2229,8 +2229,8 @@
                     const style = RELATION_STYLE[m.relation];
                     const inTrack = datasetContains(currentDataset, m.event_id);
                     const sub = m.self
-                        ? `${style.label} · this event · in ${m.tracks}/${n} tracks`
-                        : `${style.label} · ${formatOffset(m.hours_from_mainshock)} · ${m.distance_km} km away · in ${m.tracks}/${n} tracks`;
+                        ? `${style.label} · this event · captured by ${m.tracks} of ${n} tracks`
+                        : `${style.label} · ${formatOffset(m.hours_from_mainshock)} · ${m.distance_km} km away · captured by ${m.tracks} of ${n} tracks`;
                     const own = !m.self && m.has_own_entry
                         ? ` · <a href="#" onclick="event.stopPropagation(); goToCOSEISEvent('${m.event_id}'); return false;">its own products</a>` : '';
                     const cls = ['seq-row', m.event_id === highlightedRelatedId ? 'highlight' : '', inTrack ? '' : 'absent'].join(' ');
@@ -2241,13 +2241,13 @@
                             <span class="seq-text">
                                 <span class="seq-name"><b>M${fmtMag(m.magnitude)}</b> ${m.name.replace(/^M \d+(\.\d+)? - /, '')}</span>
                                 <span class="seq-sub">${sub}${own}</span>
-                                ${inTrack ? '' : '<span class="seq-absent">not in the selected track</span>'}
+                                ${inTrack ? '' : '<span class="seq-absent">not captured by the selected track</span>'}
                             </span>
                         </div>`;
                 }).join('');
                 html += `
                     <div class="seq-box">
-                        <div class="seq-title">Earthquakes in these products</div>
+                        <div class="seq-title">Earthquake sequence</div>
                         ${rows}
                         <div class="seq-foot">Each interferogram captures the cumulative deformation between its
                             reference and secondary acquisition dates. If the mainshock, foreshocks, and
@@ -2310,7 +2310,7 @@
                 const popup = new maplibregl.Popup({ offset: 10 }).setHTML(
                     `<strong>${rel.name}</strong><br>${RELATION_STYLE[rel.relation].label}${relatedOf(rel)}, `
                     + `${formatOffset(rel.hours_from_mainshock)}, ${rel.distance_km} km away<br>`
-                    + (inTrack ? 'Contained in this track' : '<span style="color:#c92a2a">Not in this track</span>')
+                    + (inTrack ? 'Captured by this track' : '<span style="color:#c92a2a">Not captured by this track</span>')
                     + (rel.note ? `<br><span style="color: var(--text-muted); font-size: 11px;">${rel.note}</span>` : '')
                     + `<br><a href="${rel.usgs_event_url}" target="_blank" rel="noopener">USGS event page</a>`
                     + (rel.has_own_entry ? ` · <a href="#" onclick="goToCOSEISEvent('${rel.event_id}'); return false;">its own products</a>` : ''));
@@ -2526,9 +2526,9 @@
             const no = members.filter(m => !datasetContains(currentDataset, m.event_id));
             return `
                 <div class="seq-contains">
-                    <div class="info-label">Contains</div>
+                    <div class="info-label">Captured by this track</div>
                     <div>${yes.map(chip).join('')}</div>
-                    ${no.length ? `<div class="info-label" style="margin-top: 4px;">Not in this track</div><div class="seq-missing">${no.map(chip).join('')}</div>` : ''}
+                    ${no.length ? `<div class="info-label" style="margin-top: 4px;">Not captured by this track</div><div class="seq-missing">${no.map(chip).join('')}</div>` : ''}
                 </div>`;
         }
 
