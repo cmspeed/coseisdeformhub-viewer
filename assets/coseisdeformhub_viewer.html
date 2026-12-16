@@ -185,6 +185,21 @@
             transition: border-color var(--transition), box-shadow var(--transition);
         }
 
+        /* Group headings of the earthquake list (featured, years): bold white on dark, so they
+           stand out from the rows whatever the browser's own list colours are */
+        #event-select optgroup {
+            color: #ffffff;
+            background: #343a40;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        #event-select optgroup option {
+            color: var(--text);
+            background: var(--panel);
+            font-weight: 400;
+        }
+
         select:focus, input[type="text"]:focus {
             outline: none;
             border-color: var(--accent);
@@ -1534,13 +1549,6 @@
 
         // Featured events pinned to the top of the dropdown: all PAGER "red"
         // alert events, most recent first.
-        const FEATURED_EVENT_IDS = [
-            'us6000t7zp', 'us6000t7zc', 'us6000qw60', 'us7000qdyl', 'us7000pn9s',
-            'us7000pn9z', 'us6000pi9w', 'us7000lsze', 'us6000m0xl', 'us6000len8',
-            'us7000kufc', 'us6000jqcn', 'us6000jllz', 'us6000jlqa', 'us7000fu12',
-            'us7000f93v', 'us6000f65h', 'us7000dy3b', 'us2000bmcg', 'us1000731j',
-            'us1000725y', 'us10006g7d', 'us20005iis', 'us20002926'
-        ];
 
         function plotUrl(eventId, datasetId, type, overlay) {
             const filename = (type === 'wrapped' && overlay) ? 'wrapped_overlay.png' : `${type}.png`;
@@ -1595,7 +1603,7 @@
             return a < 48 ? `${sign}${a.toFixed(1)} h` : `${sign}${(a / 24).toFixed(1)} days`;
         }
 
-        // "with M7.5 doublet, 4 aftershocks" for the dropdown
+        // "with M7.5 doublet, 4 aftershocks" for the event details
         function sequenceSummary(ev) {
             const rel = ev.related_events || [];
             if (!rel.length) return '';
@@ -1643,14 +1651,21 @@
             }
         }
 
+        // Dropdown labels: magnitude, place, day ("M7.8 Pazarcik earthquake, ... · Feb 06")
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        function fmtDay(date, withYear = false) {
+            if (!date) return '';
+            const [y, m, d] = date.split('-');
+            return `${MONTHS[Number(m) - 1]} ${d}` + (withYear ? ` ${y}` : '');
+        }
+        const placeOf = e => (e.location || e.name).replace(/^(\d{4} )?M \d+(\.\d+)? - /, '');
+
         // The indented row of an event nested under its mainshock
         function nestedOption(e) {
             const m = nestedUnder.get(e.event_id);
-            const container = fullCatalog.events.find(x => x.event_id === m.id);
             const option = document.createElement('option');
             option.value = e.event_id;
-            const depth = e.metadata && e.metadata.depth_km != null ? ` (depth=${e.metadata.depth_km}km)` : '';
-            option.textContent = `      ↳ ${e.name}${depth} · ${RELATION_STYLE[m.relation].short} of M${fmtMag(container.magnitude)}`;
+            option.textContent = `      ↳ M${fmtMag(e.magnitude)} ${placeOf(e)} · ${RELATION_STYLE[m.relation].short} · ${fmtDay(e.date)}`;
             return option;
         }
 
@@ -1903,58 +1918,12 @@
                 }));
                 computeNestedEvents();
 
+                // Top-level events, newest first, grouped by year; an event nested under its mainshock
+                // (see nestedUnder) is indented right under it. Above the years, the events with a USGS
+                // PAGER red alert (a nested one is represented by its mainshock).
                 const events = fullCatalog.events
                     .filter(e => !nestedUnder.has(e.event_id))
-                    .map(e => ({
-                        event_id: e.event_id, name: e.name, date: e.date,
-                        depth_km: e.metadata ? e.metadata.depth_km : null,
-                        summary: [sequenceSummary(e), e.production ? `production ${PRODUCTION_STATUS[e.production.status].short}` : '']
-                            .filter(Boolean).join(' · ')
-                    }))
                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-                const select = document.getElementById('event-select');
-                select.innerHTML = '';
-
-                // Add "Significant Earthquakes (2014-now)" as default option
-                const allOption = document.createElement('option');
-                allOption.value = '';
-                allOption.textContent = URGENT ? 'Urgent-response earthquakes' : 'Significant Earthquakes (2014-now)';
-                allOption.selected = !currentEventId;
-                select.appendChild(allOption);
-
-                const eventLabel = (event) => (event.depth_km != null
-                    ? `${event.name} (depth=${event.depth_km}km)`
-                    : event.name) + (event.summary ? ` · ${event.summary}` : '');
-
-                // Featured events (PAGER red-alert) pinned right below the default
-                // option in FEATURED_EVENT_IDS order, then a separator, then the
-                // rest sorted by date as usual. A featured earthquake that is inside another event's
-                // products (e.g. a doublet partner) is represented by that event's row.
-                const featuredById = new Map(events.map(e => [e.event_id, e]));
-                const featuredIds = FEATURED_EVENT_IDS.map(id => {
-                    if (featuredById.has(id)) return id;
-                    if (nestedUnder.has(id)) return nestedUnder.get(id).id;
-                    const containing = relatedIndex.get(id) || [];
-                    return containing.length ? containing[0].event.event_id : null;
-                });
-                const featured = [...new Set(featuredIds)].map(id => featuredById.get(id)).filter(Boolean);
-
-                if (featured.length) {
-                    featured.forEach(event => {
-                        const option = document.createElement('option');
-                        option.value = event.event_id;
-                        option.textContent = eventLabel(event);
-                        if (event.event_id === currentEventId) option.selected = true;
-                        select.appendChild(option);
-                    });
-
-                    const separator = document.createElement('option');
-                    separator.disabled = true;
-                    separator.textContent = '------';
-                    select.appendChild(separator);
-                }
-
                 const nested = new Map();  // top-level event id -> its nested events, by date
                 fullCatalog.events.filter(e => nestedUnder.has(e.event_id))
                     .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
@@ -1964,13 +1933,56 @@
                         nested.get(id).push(e);
                     });
 
-                events.forEach(event => {
+                const select = document.getElementById('event-select');
+                select.innerHTML = '';
+
+                const allOption = document.createElement('option');
+                allOption.value = '';
+                allOption.textContent = URGENT ? 'All urgent-response earthquakes' : 'All significant earthquakes (2014–now)';
+                select.appendChild(allOption);
+
+                const eventOption = (e, withYear = false) => {
                     const option = document.createElement('option');
-                    option.value = event.event_id;
-                    option.textContent = eventLabel(event);
-                    select.appendChild(option);
-                    (nested.get(event.event_id) || []).forEach(e => select.appendChild(nestedOption(e)));
+                    option.value = e.event_id;
+                    const n = (e.related_events || []).length;
+                    const notes = [n ? `sequence of ${n + 1}` : '',
+                                   e.production ? `production ${PRODUCTION_STATUS[e.production.status].short}` : '']
+                        .filter(Boolean);
+                    option.textContent = `M${fmtMag(e.magnitude)} ${placeOf(e)} · ${fmtDay(e.date, withYear)}`
+                        + (notes.length ? ` · ${notes.join(' · ')}` : '');
+                    return option;
+                };
+                const group = label => {
+                    const g = document.createElement('optgroup');
+                    g.label = label;
+                    select.appendChild(g);
+                    return g;
+                };
+
+                // Red-alert events left out of the featured group (they stay in their year).
+                const NOT_FEATURED = new Set([
+                    'us7000dy3b',  // 2021 M6.0 Dhekiajuli, India
+                ]);
+                const topOf = e => nestedUnder.has(e.event_id) ? nestedUnder.get(e.event_id).id : e.event_id;
+                const redIds = [...new Set(fullCatalog.events
+                    .filter(e => e.metadata && e.metadata.pager_alert === 'red')
+                    .filter(e => !NOT_FEATURED.has(e.event_id)).map(topOf))];
+                const red = events.filter(e => redIds.includes(e.event_id));
+                if (red.length) {
+                    const g = group('Featured earthquakes');
+                    red.forEach(e => g.appendChild(eventOption(e, true)));
+                }
+
+                let year = null, yearGroup = null;
+                events.forEach(e => {
+                    if ((e.date || '').slice(0, 4) !== year) {
+                        year = (e.date || '').slice(0, 4);
+                        yearGroup = group(year || 'Undated');
+                    }
+                    yearGroup.appendChild(eventOption(e));
+                    (nested.get(e.event_id) || []).forEach(x => yearGroup.appendChild(nestedOption(x)));
                 });
+                select.value = currentEventId || '';
 
                 if (currentEventId) {
                     select.value = currentEventId;
