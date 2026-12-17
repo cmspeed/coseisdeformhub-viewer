@@ -541,6 +541,43 @@
         }
 
         /* Product sets: Production (precise orbits) | Urgent response (restituted orbits) */
+        .product-filter {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pf-btn {
+            flex: 1 1 0;
+            padding: 6px 4px;
+            font: inherit;
+            font-size: 12px;
+            color: var(--text);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pf-btn.active {
+            color: #fff;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .prod-badge {
+            display: inline-block;
+            margin: 0 4px 4px 0;
+            padding: 2px 7px;
+            font-size: 11.5px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .prod-badge.radar { background: #e7f1ff; border-color: #a5c8ff; color: #1c4f9c; }
+        .prod-badge.optical { background: #dff9fd; border-color: #22d3ee; color: #0e6577; }
+        .prod-badge.none { color: var(--text-muted); background: transparent; }
+
         .set-tabs {
             display: flex;
             gap: 4px;
@@ -813,6 +850,42 @@
             flex-shrink: 0;
         }
 
+        /* Colour bar of the map overlay (wrapped phase or optical horizontal displacement) */
+        .overlay-legend {
+            left: auto;
+            right: 52px;
+            bottom: 30px;
+            width: 210px;
+        }
+
+        .overlay-bar {
+            height: 10px;
+            width: 100%;
+            border-radius: 2px;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+        }
+
+        .overlay-ticks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .overlay-note {
+            margin: 6px 0 0;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .overlay-legend[hidden] { display: none; }
+
+        .map-legend.collapsed .overlay-bar,
+        .map-legend.collapsed .overlay-ticks,
+        .map-legend.collapsed .overlay-note {
+            display: none;
+        }
+
         .map-legend-caption {
             color: var(--text-muted);
             margin-left: 4px;
@@ -963,6 +1036,54 @@
 
         .viz-tab:hover {
             color: var(--text);
+        }
+
+        .viz-tabs [hidden] { display: none !important; }
+
+        .viz-kind {
+            display: flex;
+            align-self: center;
+            margin-right: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .kind-btn {
+            padding: 5px 14px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--panel);
+            border: none;
+            cursor: pointer;
+        }
+
+        .kind-btn + .kind-btn { border-left: 1px solid var(--border); }
+        .kind-btn.active { color: #fff; background: var(--accent); }
+        .kind-btn:disabled { color: var(--text-muted); cursor: not-allowed; opacity: 0.6; }
+
+        .viz-sig-toggle {
+            margin-left: auto;
+            align-self: center;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .optical-note {
+            margin-top: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--text);
+            background: var(--panel2);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
         }
 
         .viz-tab.active {
@@ -1136,6 +1257,14 @@
                         </svg>
                     </div>
                     <div class="section-body">
+                        <div class="form-group" id="product-filter-group">
+                            <label class="form-label">Products</label>
+                            <div class="product-filter" role="group" aria-label="Filter earthquakes by product">
+                                <button class="pf-btn active" data-filter="all" onclick="setProductFilter('all', this)">All</button>
+                                <button class="pf-btn" data-filter="optical" onclick="setProductFilter('optical', this)">With optical</button>
+                                <button class="pf-btn" data-filter="radar" onclick="setProductFilter('radar', this)">Radar only</button>
+                            </div>
+                        </div>
                         <div class="form-group">
                             <label class="form-label">Earthquake Event</label>
                             <select id="event-select" onchange="onEventChange()">
@@ -1375,6 +1504,21 @@
                         <span class="map-legend-swatch" style="background: #888888;"></span>
                         <span class="map-legend-caption">USGS PAGER Alert</span>
                     </div>
+                    <div class="map-legend-row" id="optical-legend-row">
+                        <span class="map-legend-dot" style="width: 14px; height: 14px; background: transparent; border: 2.5px solid #22d3ee;"></span>
+                        <span class="map-legend-caption">Optical products available</span>
+                    </div>
+                </div>
+                <div class="map-legend overlay-legend" id="overlay-legend" hidden>
+                    <div class="map-legend-title" onclick="this.closest('.map-legend').classList.toggle('collapsed')">
+                        <span id="overlay-legend-title">Wrapped phase (rad)</span>
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+                    <div class="overlay-bar" id="overlay-bar"></div>
+                    <div class="overlay-ticks" id="overlay-ticks"></div>
+                    <p class="overlay-note" id="overlay-note"></p>
                 </div>
                 <div class="map-controls">
                     <div class="basemap-selector">
@@ -1397,7 +1541,7 @@
                     </div>
                     <label class="map-control-btn">
                         <input type="checkbox" id="wrapped-toggle" checked onchange="toggleWrappedOverlay()">
-                        <span>Wrapped Phase</span>
+                        <span id="overlay-toggle-label">Wrapped Phase</span>
                     </label>
                     <label class="map-control-btn">
                         <input type="checkbox" id="faults-toggle" onchange="toggleActiveFaults()">
@@ -1412,11 +1556,20 @@
             <!-- Visualization Panel -->
             <div class="viz-panel" id="viz-panel">
                 <div class="viz-tabs">
+                    <div class="viz-kind" role="group" aria-label="Product type">
+                        <button class="kind-btn active" id="kind-sar" onclick="switchKind('sar')">SAR</button>
+                        <button class="kind-btn" id="kind-optical" onclick="switchKind('optical')" disabled
+                                title="Choose an earthquake with optical products">Optical</button>
+                    </div>
                     <button class="viz-tab active" onclick="showViz('los', this)">LOS Displacement</button>
                     <button class="viz-tab" onclick="showViz('wrapped', this)">Wrapped Phase</button>
                     <button class="viz-tab" onclick="showViz('range', this)">Range Offset</button>
                     <button class="viz-tab" onclick="showViz('azimuth', this)">Azimuth Offset</button>
                     <button class="viz-tab" onclick="showViz('model', this)">Model</button>
+                    <button class="viz-tab opt-tab" hidden onclick="showViz('horizontal', this)">Horizontal Displacement</button>
+                    <button class="viz-tab opt-tab" hidden onclick="showViz('east', this)">East</button>
+                    <button class="viz-tab opt-tab" hidden onclick="showViz('north', this)">North</button>
+                    <button class="viz-tab opt-tab" hidden onclick="showViz('uncertainty', this)">Uncertainty</button>
                 </div>
                 <div class="viz-content-wrapper">
                     <div id="viz-los" class="viz-content active">
@@ -1443,6 +1596,10 @@
                             <span>Choose an event under Event Selection, or click a point on the map, to view data</span>
                         </div>
                     </div>
+                    <div id="viz-horizontal" class="viz-content"></div>
+                    <div id="viz-east" class="viz-content"></div>
+                    <div id="viz-north" class="viz-content"></div>
+                    <div id="viz-uncertainty" class="viz-content"></div>
                     <div id="viz-model" class="viz-content">
                         <div class="loading">
                             <div class="loading-spinner"></div>
@@ -1463,6 +1620,7 @@
 
     <!-- MapLibre GL JS -->
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="coseis_catalog.js"></script>
     <script type="module">
         // Single-layer downloads; used by downloadLayer() below.
         import * as layerDownload from './layer_download.js';
@@ -1470,48 +1628,34 @@
     </script>
 
     <script>
-        // Static-hosting config: this page has no backend. Point these at wherever
-        // catalog.json and the pngs/ directory (as produced by
-        // scripts/build_static_catalog.py + scripts/generate_pngs_from_catalog.py)
-        // are actually hosted -- e.g. an S3 bucket or CloudFront distribution.
+        // Static-hosting config: this page has no backend; everything it shows is read from aria-share.
         //
-        // Two product sets, one tab each (?set=urgent selects the second):
-        //   production: precise orbits, historic-mode pair selection (catalog.json, metadata/)
+        // The archive's catalog (catalog.json, made by coseis-sar) lists every product; the page shows
+        // it as two product sets, one tab each (?set=urgent selects the second; assets/coseis_catalog.js):
+        //   production: the archive (precise orbits): SAR and optical products
         //   urgent:     urgent-response products, made with restituted orbits soon after the first
-        //               post-event images (catalog_urgent.json, metadata_urgent/); each dataset says
-        //               whether a production version exists, is pending or is not planned.
+        //               post-event images; each dataset says whether an archive version exists, is
+        //               pending or is not planned.
+        // Each dataset's images, metadata.json and layers.json are in <imageBaseUrl>/<event_id>/<dataset_id>/.
+        const ARCHIVE_URL = 'https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP';
+        const CATALOG_URL = `${ARCHIVE_URL}/catalog.json`;
+        const HIDDEN_DATASETS_URL = new URL('../generator/excluded_jobs.json', window.location.href).href;
         const DEFORMHUB_SETS = {
             production: {
-                // catalog.json and per-dataset metadata.json are loaded via fetch(),
-                // which requires CORS -- hosted here on GitHub Pages since it sends
-                // permissive CORS headers by default.
-                catalogUrl: 'https://gracebato.github.io/coseisdeformhub-viewer/catalog.json',
-                metadataBaseUrl: 'https://gracebato.github.io/coseisdeformhub-viewer/metadata',
-                // PNGs are loaded via plain <img> tags, which don't need CORS, so
-                // these can stay on the production data host.
-                imageBaseUrl: 'https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/deformhub-viewer/pngs',
-                // Bump after regenerating PNGs so browsers and CloudFront fetch the new images.
+                imageBaseUrl: `${ARCHIVE_URL}/deformhub-viewer/pngs`,
+                // Bump after regenerating images so browsers and CloudFront fetch the new ones.
                 imageVersion: 3,
             },
             urgent: {
-                catalogUrl: 'https://gracebato.github.io/coseisdeformhub-viewer/catalog_urgent.json',
-                metadataBaseUrl: 'https://gracebato.github.io/coseisdeformhub-viewer/metadata_urgent',
-                imageBaseUrl: 'https://aria-share.jpl.nasa.gov/COSEIS-ONE_STOP_SHOP/deformhub-viewer/pngs_urgent',
+                imageBaseUrl: `${ARCHIVE_URL}/deformhub-viewer/pngs_urgent`,
                 imageVersion: 2,
             },
         };
-        // Served from a local checkout (python3 -m http.server): read the catalogs and metadata from
-        // the checkout, so changes can be tried before they are deployed.
-        if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-            for (const [set, files] of [['production', ['catalog.json', 'metadata']], ['urgent', ['catalog_urgent.json', 'metadata_urgent']]]) {
-                DEFORMHUB_SETS[set].catalogUrl = new URL(`../${files[0]}`, window.location.href).href;
-                DEFORMHUB_SETS[set].metadataBaseUrl = new URL(`../${files[1]}`, window.location.href).href;
-            }
-        }
+        for (const set of Object.values(DEFORMHUB_SETS)) set.metadataBaseUrl = set.imageBaseUrl;
         const PAGE_PARAMS = new URLSearchParams(window.location.search);
         const URGENT = PAGE_PARAMS.get('set') === 'urgent';
         const DEFORMHUB_CONFIG = DEFORMHUB_SETS[URGENT ? 'urgent' : 'production'];
-        let fullCatalog = null;  // populated once from catalogUrl, reused for all lookups
+        let fullCatalog = null;  // this tab's events, from the catalog (loaded once)
         let otherCatalog = null;  // the other tab's catalog, for links between the two versions of a product
         let pendingDatasetId = PAGE_PARAMS.get('dataset');  // from a link: the dataset to open first
 
@@ -1550,6 +1694,14 @@
         // Featured events pinned to the top of the dropdown: all PAGER "red"
         // alert events, most recent first.
 
+        function isOptical(ds) {
+            return Boolean(ds && ds.product === 'optical');
+        }
+
+        function opticalUrl(eventId, datasetId, file) {
+            return `${DEFORMHUB_CONFIG.imageBaseUrl}/${eventId}/${datasetId}/${file}?v=${DEFORMHUB_CONFIG.imageVersion}`;
+        }
+
         function plotUrl(eventId, datasetId, type, overlay) {
             const filename = (type === 'wrapped' && overlay) ? 'wrapped_overlay.png' : `${type}.png`;
             return `${DEFORMHUB_CONFIG.imageBaseUrl}/${eventId}/${datasetId}/${filename}?v=${DEFORMHUB_CONFIG.imageVersion}`;
@@ -1565,14 +1717,14 @@
         let wrappedOverlayId = 'wrapped-overlay';
         let coverageBoxId = 'coverage-box';
         let currentDataBounds = null;
+        let currentMeta = null;  // metadata.json of the selected dataset
         let currentBasemap = 'dark';
 
-        // Earthquake sequences. An event's products can also contain other earthquakes (catalog.json
-        // related_events: doublet partner, foreshock or aftershock, relative to the event), and each
-        // dataset lists the ones its interferogram contains (contains_events). When a larger
-        // earthquake is inside an event's products (possible in the urgent catalog), the event has a
-        // sequence_role (its relation to that mainshock) and its related_events relate to the
-        // mainshock, which is listed with the relation "mainshock".
+        // Earthquake sequences. An event's products can also contain other earthquakes
+        // (related_events, with their relation to the sequence's mainshock), and each dataset lists
+        // the ones its product contains (contains_events). When a larger earthquake is inside an
+        // event's products, the event has a sequence_role (its relation to that mainshock), and the
+        // mainshock is listed with the relation "mainshock" (assets/coseis_catalog.js).
         let relatedMarkers = [];
         let highlightedRelatedId = null;  // the related earthquake chosen in the dropdown or panel
         let relatedIndex = new Map();     // related event id -> [{ event, rel }] of the events containing it
@@ -1867,14 +2019,74 @@
         }
 
         // Load events list
-        async function loadEvents() {
-            try {
-                if (!fullCatalog) {
-                    const response = await fetch(DEFORMHUB_CONFIG.catalogUrl);
-                    fullCatalog = await response.json();
-                }
+        // Both tabs' events from the catalog (fetched once); the other tab's are kept for the links
+        // between the urgent and archive versions of a product.
+        async function loadCatalog() {
+            const [catalog, hidden] = await Promise.all([
+                fetch(`${CATALOG_URL}?t=${Math.floor(Date.now() / 6e5)}`).then(r => r.json()),  // at most 10 min old
+                fetch(HIDDEN_DATASETS_URL).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+            ]);
+            const sets = viewerSets(catalog, new Set(Object.keys(hidden)));
+            fullCatalog = sets[URGENT ? 'urgent' : 'production'];
+            otherCatalog = URGENT ? null : sets.urgent;
+        }
 
-                loadOtherCatalog();  // not awaited: only the links between the tabs need it
+        // Product filter of the earthquake list: all, events with optical products, radar only
+        let productFilter = 'all';
+        function keepByProduct(e) {
+            if (productFilter === 'all' || e.event_id === currentEventId) return true;
+            return (productFilter === 'optical') === Boolean(e.has_optical);
+        }
+
+        function setProductFilter(value, btn) {
+            productFilter = value;
+            document.querySelectorAll('.pf-btn').forEach(b => b.classList.toggle('active', b === btn));
+            loadEvents(true);
+        }
+
+        // Rings around the events with optical products (shown with the USGS earthquakes)
+        function drawOpticalRings() {
+            if (!map || !fullCatalog || URGENT) return;
+            const data = {
+                type: 'FeatureCollection',
+                features: fullCatalog.events.filter(e => e.has_optical).map(e => ({
+                    type: 'Feature',
+                    geometry: { type: 'Point', coordinates: [e.epicenter.lon, e.epicenter.lat] },
+                    properties: { id: e.event_id, mag: parseFloat(e.magnitude) },
+                })),
+            };
+            if (map.getSource('optical-events')) {
+                map.getSource('optical-events').setData(data);
+                return;
+            }
+            map.addSource('optical-events', { type: 'geojson', data });
+            map.addLayer({
+                id: 'optical-rings',
+                type: 'circle',
+                source: 'optical-events',
+                paint: {
+                    'circle-radius': ['interpolate', ['linear'], ['get', 'mag'], 5, 9, 6, 11, 7, 14, 8, 19, 9, 25],
+                    'circle-color': 'rgba(0, 0, 0, 0)',
+                    'circle-stroke-color': '#22d3ee',
+                    'circle-stroke-width': 2.5,
+                },
+            });
+            map.on('click', 'optical-rings', e => goToCOSEISEvent(e.features[0].properties.id));
+            map.on('mouseenter', 'optical-rings', () => { map.getCanvas().style.cursor = 'pointer'; });
+            map.on('mouseleave', 'optical-rings', () => { map.getCanvas().style.cursor = ''; });
+        }
+
+        async function loadEvents(listOnly = false) {
+            try {
+                if (!fullCatalog) await loadCatalog();
+
+                document.getElementById('product-filter-group').hidden = URGENT;
+                if (!URGENT) {
+                    drawOpticalRings();
+                    const nOpt = fullCatalog.events.filter(e => e.has_optical).length;
+                    document.querySelector('.pf-btn[data-filter="optical"]').textContent = `With optical (${nOpt})`;
+                    document.querySelector('.pf-btn[data-filter="radar"]').textContent = `Radar only (${fullCatalog.events.length - nOpt})`;
+                }
 
                 document.getElementById('stat-event-count').textContent = fullCatalog.total_events;
                 document.getElementById('stat-dataset-count').textContent = fullCatalog.total_datasets;
@@ -1923,6 +2135,7 @@
                 // PAGER red alert (a nested one is represented by its mainshock).
                 const events = fullCatalog.events
                     .filter(e => !nestedUnder.has(e.event_id))
+                    .filter(keepByProduct)
                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 const nested = new Map();  // top-level event id -> its nested events, by date
                 fullCatalog.events.filter(e => nestedUnder.has(e.event_id))
@@ -1945,7 +2158,8 @@
                     const option = document.createElement('option');
                     option.value = e.event_id;
                     const n = (e.related_events || []).length;
-                    const notes = [n ? `sequence of ${n + 1}` : '',
+                    const notes = [e.optical_only ? 'optical only' : e.has_optical ? 'radar + optical' : '',
+                                   n ? `sequence of ${n + 1}` : '',
                                    e.production ? `archive ${PRODUCTION_STATUS[e.production.status].short}` : '']
                         .filter(Boolean);
                     option.textContent = `M${fmtMag(e.magnitude)} ${placeOf(e)} · ${fmtDay(e.date, withYear)}`
@@ -1983,6 +2197,7 @@
                     (nested.get(e.event_id) || []).forEach(x => yearGroup.appendChild(nestedOption(x)));
                 });
                 select.value = currentEventId || '';
+                if (listOnly) return;
 
                 if (currentEventId) {
                     select.value = currentEventId;
@@ -2061,6 +2276,7 @@
             if (map.getLayer(coverageBoxId)) map.removeLayer(coverageBoxId);
             if (map.getLayer(coverageBoxId + '-fill')) map.removeLayer(coverageBoxId + '-fill');
             if (map.getSource(coverageBoxId)) map.removeSource(coverageBoxId);
+            updateOverlayLegend();
 
             currentEvent = null;
             currentDataset = null;
@@ -2121,6 +2337,12 @@
                 const first = linkedDataset
                     || datasetsData.datasets.find(ds => datasetContains(ds, highlightedRelatedId || currentEventId))
                     || datasetsData.datasets[0];
+                // With optical products, two groups: radar tracks, then the optical product.
+                const kinds = currentEvent.has_optical ? {
+                    sar: 'Radar (Sentinel-1): motion toward/away from the satellite',
+                    optical: 'Optical (Sentinel-2): horizontal motion',
+                } : null;
+                const groups = {};
                 datasetsData.datasets.forEach((ds, index) => {
                     const option = document.createElement('option');
                     option.value = ds.dataset_id;
@@ -2129,8 +2351,18 @@
                         option.selected = true;
                         currentDatasetId = ds.dataset_id;
                     }
-                    datasetSelect.appendChild(option);
+                    if (!kinds) {
+                        datasetSelect.appendChild(option);
+                        return;
+                    }
+                    const kind = isOptical(ds) ? 'optical' : 'sar';
+                    if (!groups[kind]) {
+                        groups[kind] = document.createElement('optgroup');
+                        groups[kind].label = kinds[kind];
+                    }
+                    groups[kind].appendChild(option);
                 });
+                ['sar', 'optical'].forEach(k => groups[k] && datasetSelect.appendChild(groups[k]));
 
                 datasetSelect.disabled = false;
                 updateMap();
@@ -2153,7 +2385,9 @@
 
             const isPlaceholder = currentDataset.url === '#';
             document.getElementById('placeholder-warning').style.display = isPlaceholder ? 'flex' : 'none';
-            document.getElementById('download-btn').disabled = isPlaceholder || layerAbort !== null;
+            document.getElementById('download-btn').disabled = isPlaceholder || !currentDataset.url || layerAbort !== null;
+            currentMeta = null;
+            setVizMode(isOptical(currentDataset));
             closeDownloadMenu();
             loadLayerIndex();
 
@@ -2175,11 +2409,24 @@
             const latDir = currentEvent.epicenter.lat >= 0 ? 'N' : 'S';
             const lonDir = currentEvent.epicenter.lon >= 0 ? 'E' : 'W';
 
+            const nRadar = currentEvent.datasets.filter(d => !isOptical(d)).length;
+            const nOptical = currentEvent.datasets.filter(isOptical).length;
+            const productsRow = URGENT ? '' : `
+                <div class="info-row">
+                    <span class="info-label">Products</span>
+                    <span class="info-value">
+                        ${nRadar ? `<span class="prod-badge radar">Radar (Sentinel-1): ${nRadar} track${nRadar === 1 ? '' : 's'}</span>`
+                                 : '<span class="prod-badge none">Radar: none</span>'}
+                        ${nOptical ? `<span class="prod-badge optical">Optical (Sentinel-2): ${nOptical}</span>`
+                                   : '<span class="prod-badge none">Optical: none</span>'}
+                    </span>
+                </div>`;
             container.innerHTML = `
                 <div class="info-row">
                     <span class="info-label">Event</span>
                     <span class="info-value">${currentEvent.name}</span>
                 </div>
+                ${productsRow}
                 <div class="info-row">
                     <span class="info-label">Magnitude</span>
                     <span class="info-value">M${currentEvent.magnitude}</span>
@@ -2354,6 +2601,10 @@
         // Update dataset info display
         function updateDatasetInfo() {
             const container = document.getElementById('dataset-info');
+            if (isOptical(currentDataset)) {
+                container.innerHTML = opticalInfoHTML();
+                return;
+            }
 
             let dateHTML = '';
             if (currentDataset.date_range) {
@@ -2397,6 +2648,38 @@
                 ${orbitsHTML()}
                 ${containsHTML()}
                 ${otherVersionHTML()}
+            `;
+        }
+
+        // Optical product: what it measures, its image window and how reliable it is, in plain words
+        function opticalInfoHTML() {
+            const m = currentMeta && currentMeta.product === 'optical' ? currentMeta : null;
+            const row = (label, value) => `
+                <div class="info-row">
+                    <span class="info-label">${label}</span>
+                    <span class="info-value">${value}</span>
+                </div>`;
+            const day = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+            const quake = day(currentEvent.date);
+            const sigma = m ? m.median_sigma_m : null;
+            const detect = sigma ? (2 * sigma).toFixed(1) : null;
+            return `
+                ${row('Dataset', 'Optical (Sentinel-2)')}
+                ${row('Measures', 'Horizontal ground motion (east and north), in metres')}
+                ${m ? row('Images before', `${day(m.pre_start)} – ${quake}`) : ''}
+                ${m ? row('Images after', `${quake} – ${day(m.post_end)}`) : ''}
+                ${m ? row('Sentinel-2 orbits', `${m.paths.length} (${m.paths.join(', ')})`) : ''}
+                ${sigma ? row('Typical uncertainty', `&plusmn;${sigma.toFixed(2)} m (1&sigma;)`) : ''}
+                ${m ? row('Clearly detected (&ge; 2&sigma;)', `${(100 * m.detected_fraction).toFixed(1)}% of the area`) : ''}
+                <div class="optical-note">
+                    <b>How to read this product.</b> Sentinel-2 images from before and after the earthquake are
+                    matched to measure how far the ground moved sideways: east and north, in metres. It shows the
+                    large motion close to the fault, where radar often loses track, but it is less precise.
+                    ${detect ? `Motion smaller than about ${detect} m is not reliably detected; the <i>Uncertainty</i> tab shows how precise each pixel is.` : ''}
+                    Each image combines many cloud-free scenes taken over months, so the product includes all motion
+                    in that time, such as from aftershocks.
+                </div>
+                ${containsHTML()}
             `;
         }
 
@@ -2455,19 +2738,6 @@
                 }
             }));
             return out;
-        }
-
-        // The other tab's catalog (for the links between the two versions); optional
-        async function loadOtherCatalog() {
-            if (URGENT) return;  // urgent datasets carry their production link themselves
-            try {
-                const response = await fetch(DEFORMHUB_SETS.urgent.catalogUrl);
-                if (!response.ok) return;
-                otherCatalog = await response.json();
-                if (currentDataset) updateDatasetInfo();
-            } catch (error) {
-                console.warn('Urgent-response catalog not loaded:', error);
-            }
         }
 
         // Urgent tab, no event selected: its events on the map, coloured by production status
@@ -2538,9 +2808,9 @@
             const no = members.filter(m => !datasetContains(currentDataset, m.event_id));
             return `
                 <div class="seq-contains">
-                    <div class="info-label">Captured by this track</div>
+                    <div class="info-label">Captured by this ${isOptical(currentDataset) ? 'product' : 'track'}</div>
                     <div>${yes.map(chip).join('')}</div>
-                    ${no.length ? `<div class="info-label" style="margin-top: 4px;">Not captured by this track</div><div class="seq-missing">${no.map(chip).join('')}</div>` : ''}
+                    ${no.length ? `<div class="info-label" style="margin-top: 4px;">Not captured by this ${isOptical(currentDataset) ? 'product' : 'track'}</div><div class="seq-missing">${no.map(chip).join('')}</div>` : ''}
                 </div>`;
         }
 
@@ -2567,7 +2837,9 @@
 
             const wrappedToggle = document.getElementById('wrapped-toggle');
             if (wrappedToggle && wrappedToggle.checked && currentEventId && currentDatasetId && currentDataset && currentDataset.url !== '#') {
-                const imageUrl = plotUrl(currentEventId, currentDatasetId, 'wrapped', true);
+                const imageUrl = isOptical(currentDataset)
+                    ? opticalUrl(currentEventId, currentDatasetId, 'horizontal_overlay.png')
+                    : plotUrl(currentEventId, currentDatasetId, 'wrapped', true);
 
                 map.addSource(wrappedOverlayId, {
                     type: 'image',
@@ -2594,6 +2866,7 @@
                     map.moveLayer('active-faults-lines');
                 }
             }
+            updateOverlayLegend();
 
             const boxCoords = [
                 [dataBounds.lon_min, dataBounds.lat_min],
@@ -2679,6 +2952,8 @@
                 if (metadata.bounds) {
                     currentDataBounds = metadata.bounds;
                 }
+                currentMeta = metadata;
+                if (isOptical(currentDataset)) updateDatasetInfo();
 
                 updateMap();
             } catch (error) {
@@ -2688,7 +2963,64 @@
         }
 
         // Update visualizations
+        // SAR / Optical switch of the bottom panel: picks the event's optical product, or back to the
+        // SAR track shown before (else its first track). Optical is off for events without it.
+        let lastSarDatasetId = null;
+        function switchKind(kind) {
+            if (!currentEvent) return;
+            const select = document.getElementById('dataset-select');
+            let target;
+            if (kind === 'optical') {
+                target = currentEvent.datasets.find(isOptical);
+            } else {
+                target = currentEvent.datasets.find(d => d.dataset_id === lastSarDatasetId && !isOptical(d))
+                    || currentEvent.datasets.find(d => !isOptical(d));
+            }
+            if (!target || target.dataset_id === currentDatasetId) return;
+            select.value = target.dataset_id;
+            onDatasetChange();
+        }
+
+        function updateKindButtons(optical) {
+            const hasOptical = Boolean(currentEvent && currentEvent.datasets.some(isOptical));
+            const hasSar = Boolean(currentEvent && currentEvent.datasets.some(d => !isOptical(d)));
+            const sarBtn = document.getElementById('kind-sar');
+            sarBtn.disabled = Boolean(currentEvent) && !hasSar;
+            const opt = document.getElementById('kind-optical');
+            document.getElementById('kind-sar').classList.toggle('active', !optical);
+            opt.classList.toggle('active', optical);
+            opt.disabled = !hasOptical;
+            opt.title = hasOptical ? 'Horizontal displacement from Sentinel-2'
+                : 'No optical product for this earthquake';
+            sarBtn.title = sarBtn.disabled ? 'No radar product for this earthquake'
+                : 'Line-of-sight displacement and offsets from Sentinel-1';
+            if (!optical && currentDatasetId) lastSarDatasetId = currentDatasetId;
+        }
+
+        // Radar and optical products have different tabs; switching starts on the first one.
+        function setVizMode(optical) {
+            updateKindButtons(optical);
+            document.querySelectorAll('.viz-tabs .viz-tab').forEach(b => {
+                b.hidden = b.classList.contains('opt-tab') !== optical;
+            });
+            const current = document.querySelector('.viz-tabs .viz-tab.active');
+            if (!current || current.hidden) {
+                const first = [...document.querySelectorAll('.viz-tabs .viz-tab')].find(b => !b.hidden);
+                showViz(optical ? 'horizontal' : 'los', first);
+            }
+            const label = document.getElementById('overlay-toggle-label');
+            if (label) label.textContent = optical ? 'Horizontal Displacement' : 'Wrapped Phase';
+        }
+
         function updateVisualizations() {
+            if (isOptical(currentDataset)) {
+                [['horizontal', 'horizontal.png'], ['east', 'east.png'], ['north', 'north.png'],
+                 ['uncertainty', 'uncertainty.png']].forEach(([type, file]) => {
+                    document.getElementById(`viz-${type}`).innerHTML =
+                        `<img src="${opticalUrl(currentEventId, currentDatasetId, file)}" alt="${type} visualization">`;
+                });
+                return;
+            }
             const types = ['los', 'wrapped', 'range', 'azimuth', 'model'];
             types.forEach(type => {
                 const container = document.getElementById(`viz-${type}`);
@@ -2709,6 +3041,49 @@
             document.getElementById(`viz-${vizType}`).classList.add('active');
         }
 
+        // Colour bar for the map overlay. Colours match the overlay images: matplotlib 'jet' over
+        // -pi..pi for wrapped phase, 'viridis' over the image's colour limits for optical.
+        const OVERLAY_CMAPS = {
+            jet: ['#00007f', '#0000ff', '#007fff', '#00ffff', '#7fff7f', '#ffff00', '#ff7f00', '#ff0000', '#7f0000'],
+            viridis: ['#440154', '#482878', '#3e4989', '#31688e', '#26828e', '#1f9e89', '#35b779', '#6ece58', '#b5de2b', '#fde725'],
+        };
+        const S1_HALF_WAVELENGTH_CM = 2.8;  // one fringe = half the Sentinel-1 wavelength (5.56 cm)
+
+        function updateOverlayLegend() {
+            const el = document.getElementById('overlay-legend');
+            if (!el) return;
+            const toggle = document.getElementById('wrapped-toggle');
+            const shown = toggle && toggle.checked && map && map.getLayer(wrappedOverlayId);
+            if (!shown) {
+                el.hidden = true;
+                return;
+            }
+            const fmt = v => (Math.round(v * 10) / 10).toString();
+            let title, ticks, note, cmap;
+            if (isOptical(currentDataset)) {
+                const lim = (currentMeta && currentMeta.color_limits && currentMeta.color_limits.horizontal) || null;
+                if (!lim) {
+                    el.hidden = true;
+                    return;
+                }
+                cmap = 'viridis';
+                title = 'Horizontal displacement (m)';
+                ticks = [fmt(lim[0]), fmt((lim[0] + lim[1]) / 2), `\u2265 ${fmt(lim[1])}`];
+                note = 'Total horizontal motion in any direction. East, North and the arrows in the panel below give its direction.';
+            } else {
+                cmap = 'jet';
+                title = 'Wrapped phase (rad)';
+                ticks = ['\u2212\u03c0', '0', '+\u03c0'];
+                note = `One full colour cycle = ${S1_HALF_WAVELENGTH_CM} cm of motion toward or away from the satellite.`;
+            }
+            document.getElementById('overlay-legend-title').textContent = title;
+            document.getElementById('overlay-bar').style.background =
+                `linear-gradient(to right, ${OVERLAY_CMAPS[cmap].join(', ')})`;
+            document.getElementById('overlay-ticks').innerHTML = ticks.map(t => `<span>${t}</span>`).join('');
+            document.getElementById('overlay-note').textContent = note;
+            el.hidden = false;
+        }
+
         // Toggle wrapped phase overlay
         function toggleWrappedOverlay() {
             updateMap();
@@ -2725,6 +3100,9 @@
             }
 
             document.getElementById('usgs-legend').style.display = visible ? 'block' : 'none';
+            if (map.getLayer('optical-rings')) {
+                map.setLayoutProperty('optical-rings', 'visibility', visible ? 'visible' : 'none');
+            }
         }
 
         // USGS earthquakes only make sense in the global "Latest Large and
@@ -2745,7 +3123,7 @@
             window.location.href = currentDataset.url;
         }
 
-        // Single layers: metadata/<event>/<dataset>/layers.json (ops/viewer/build_layer_index.py in cmspeed/coseis-sar) says where each
+        // Single layers: the dataset's layers.json (generator/build_layer_index.py) says where each
         // layer's bytes are in the netCDF; assets/layer_download.js fetches only those and writes a COG.
         // The menu groups the layers as the netCDF does (/science/grids/<group>/...); layers.json also holds
         // the product's bounding box (productBoundingBox), offered as GeoJSON.
