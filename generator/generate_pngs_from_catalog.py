@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """
 Generate cached PNGs (los, wrapped_phase, range_offset, azimuth_offset) for every
-job in the earthquake job catalog JSON, using each job's product_nc_url.
+SAR product of one set (archive or urgent) of the archive's catalog (viewer_datasets.py).
 
 The source NetCDF files (~3-4GB each) are read in place from --local-root
-($DEFORMHUB_NC_ROOT); PNGs + metadata.json go to <--output-dir>/<event_id>/<job_id>/
-(default data/pngs).
+($DEFORMHUB_NC_ROOT); PNGs + metadata.json go to <--output-dir>/<event_id>/<dataset_id>/
+(default data/pngs, or data/pngs_urgent with --set urgent).
 Files missing locally are skipped unless --allow-download is given (downloads cost
 S3 egress). Already-completed jobs are skipped, so the script is safe to interrupt
 and re-run.
@@ -31,12 +31,12 @@ from PIL import Image
 
 from deformhub import ARIADisplacementLoader
 from generate_watermask import generate_watermask as build_watermask_file
+import viewer_datasets
 
 HERE = Path(__file__).parent
-DEFAULT_CATALOG = HERE.parent / 'catalog.json'  # the viewer's own catalog
 CACHE_DIR = HERE / 'data' / 'cache'
-OUTPUT_DIR = HERE / 'data' / 'pngs'
-LOG_PATH = OUTPUT_DIR / '_generation_log.jsonl'  # per-shard name when --shard is used
+DATA_DIR = HERE / 'data'
+LOG_PATH = DATA_DIR / 'pngs' / '_generation_log.jsonl'  # per-shard name when --shard is used
 WATERMASK_TMP_DIR = CACHE_DIR / f'_watermask_tmp_{os.getpid()}'  # per process: parallel shards
 EXCLUDED_JOBS_PATH = HERE / 'excluded_jobs.json'
 
@@ -54,61 +54,6 @@ PLOT_FILES = ['los.png', 'wrapped.png', 'wrapped_overlay.png', 'range.png', 'azi
 WAVELENGTH_M = 0.0556  # Sentinel-1 wavelength
 MAX_OVERLAY_DIM = 4096  # cap wrapped_overlay.png dimensions: keeps it under common
                         # WebGL max-texture-size limits and reasonable to download
-
-
-def load_jobs(catalog_path):
-    """Flatten the catalog JSON into a list of per-job dicts.
-
-    Accepts either the viewer's catalog.json ({"events": [{..., "datasets": [...]}]},
-    from the coseisdeformhub-viewer repo) or the older event/job catalog (a list of
-    events, each with "jobs")."""
-    with open(catalog_path) as f:
-        events = json.load(f)
-
-    if isinstance(events, dict) and 'events' in events:
-        return load_viewer_jobs(events['events'])
-
-    jobs = []
-    for event in events:
-        epicenter = event.get('epicenter', {})
-        usgs_url = epicenter.get('usgs_event_url', '')
-        event_id = usgs_url.rstrip('/').split('/')[-1] if usgs_url else None
-        if not event_id:
-            continue
-        for job in event.get('jobs', []):
-            nc_url = job.get('downloads', {}).get('product_nc_url')
-            job_id = job.get('original_job_name')
-            if not nc_url or not job_id:
-                continue
-            jobs.append({
-                'event_id': event_id,
-                'event_title': event.get('title', event_id),
-                'epicenter': epicenter,
-                'job_id': job_id,
-                'orbit': job.get('orbit'),
-                'track': job.get('track'),
-                'nc_url': nc_url,
-            })
-    return jobs
-
-
-def load_viewer_jobs(events):
-    jobs = []
-    for event in events:
-        epi = event.get('epicenter', {})
-        for ds in event.get('datasets', []):
-            if not ds.get('url') or not ds.get('dataset_id'):
-                continue
-            jobs.append({
-                'event_id': event['event_id'],
-                'event_title': event.get('location') or event.get('name') or event['event_id'],
-                'epicenter': {'latitude': epi.get('lat'), 'longitude': epi.get('lon')},
-                'job_id': ds['dataset_id'],
-                'orbit': ds.get('orbit_direction'),
-                'track': ds.get('track'),
-                'nc_url': ds['url'],
-            })
-    return jobs
 
 
 def load_excluded_jobs():
@@ -457,7 +402,9 @@ def process_job(loader, job, job_dir, keep_nc=False, local_root=None, allow_down
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--catalog', default=str(DEFAULT_CATALOG))
+    parser.add_argument('--catalog', default=viewer_datasets.CATALOG_URL,
+                        help="the archive's catalog: a local catalog.json or its URL (default)")
+    parser.add_argument('--set', choices=viewer_datasets.SETS, default='archive')
     parser.add_argument('--limit', type=int, default=None, help='Process at most N jobs')
     parser.add_argument('--start', type=int, default=0, help='Skip the first N jobs')
     parser.add_argument('--only-job-id', default=None, help='Process only this job_id')
@@ -470,10 +417,9 @@ def main():
     parser.add_argument('--local-root', default=os.environ.get('DEFORMHUB_NC_ROOT'),
                         help='Local HISTORIC_EVENTS directory to read .nc files from instead of '
                              'downloading (default: $DEFORMHUB_NC_ROOT)')
-    parser.add_argument('--output-dir', default=str(OUTPUT_DIR),
-                        help='Where PNGs and metadata.json go, as <event_id>/<job_id>/ '
-                             '(default: data/pngs; e.g. data/pngs_urgent with '
-                             '--catalog ../catalog_urgent.json)')
+    parser.add_argument('--output-dir', default=None,
+                        help='Where PNGs and metadata.json go, as <event_id>/<dataset_id>/ '
+                             '(default: data/pngs, or data/pngs_urgent with --set urgent)')
     parser.add_argument('--allow-download', action='store_true',
                         help='Download .nc files missing from --local-root from aria-share '
                              '(off by default: downloads cost S3 egress)')
@@ -482,8 +428,8 @@ def main():
         parser.error('set --local-root or $DEFORMHUB_NC_ROOT (or pass --allow-download '
                      'to download every .nc from aria-share, which costs S3 egress)')
 
-    jobs = load_jobs(args.catalog)
-    print(f"Loaded {len(jobs)} jobs with product_nc_url from catalog")
+    jobs = viewer_datasets.datasets(viewer_datasets.load(args.catalog), args.set, ('sar',))
+    print(f"Loaded {len(jobs)} SAR products of the {args.set} set from the catalog")
 
     if args.event_id:
         jobs = [j for j in jobs if j['event_id'] in args.event_id]
@@ -499,7 +445,7 @@ def main():
             if skipped:
                 print(f"Skipping {skipped} permanently-excluded job(s) (see {EXCLUDED_JOBS_PATH.name})")
 
-    output_dir = Path(args.output_dir)
+    output_dir = Path(args.output_dir or DATA_DIR / viewer_datasets.SETS[args.set])
     log_path = output_dir / LOG_PATH.name
     if args.shard:
         i, n = (int(x) for x in args.shard.split('/'))

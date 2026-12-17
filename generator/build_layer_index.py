@@ -15,12 +15,13 @@ The index is read from a local copy of each product that must be byte-identical 
 layer) lets the viewer detect a stale index after a product is replaced or repacked, and then fall
 back to the full netCDF.
 
-Writes metadata/<event_id>/<dataset_id>/layers.json next to the existing metadata.json. Rebuild it
+Writes <out>/<event_id>/<dataset_id>/layers.json, next to the dataset's images and metadata.json, for
+every product of one set of the archive's catalog (viewer_datasets.py), SAR and optical. Rebuild it
 whenever a product file is replaced (for example by a repack or a sign change), even under the same
 name.
 
-    pixi run python build_layer_index.py --mirror ARCHIVE_ROOT [--catalog ../catalog.json]
-        [--out ../metadata] [--only DATASET_ID ...]
+    pixi run python build_layer_index.py --mirror ARCHIVE_ROOT [--set archive|urgent]
+        [--catalog CATALOG] [--out DIR] [--only DATASET_ID ...]
 
 Needs h5py.
 """
@@ -38,10 +39,9 @@ from typing import Any
 import h5py
 import numpy as np
 
-from archive_urls import ARCHIVE_DIR_NAME
+import viewer_datasets
 
-REPO = Path(__file__).resolve().parents[1]
-URL_ROOT = f"/{ARCHIVE_DIR_NAME}/"
+DATA_DIR = Path(__file__).resolve().parent / "data"
 PROBE_BYTES = 4096
 FILTERS = {1: "deflate", 2: "shuffle", 3: "fletcher32"}  # what layer_download.js can undo
 LABELS = {
@@ -217,28 +217,25 @@ def build(path: Path, url: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--mirror", required=True, type=Path, help="local copy of COSEIS-ONE_STOP_SHOP")
-    ap.add_argument("--catalog", type=Path, default=REPO / "catalog.json")
-    ap.add_argument("--out", type=Path, default=REPO / "metadata")
+    ap.add_argument("--catalog", default=viewer_datasets.CATALOG_URL)
+    ap.add_argument("--set", choices=viewer_datasets.SETS, default="archive")
+    ap.add_argument("--out", type=Path, help="default: data/pngs or data/pngs_urgent")
     ap.add_argument("--only", nargs="*", help="dataset_ids to index (default: all)")
     args = ap.parse_args()
-    events = json.loads(args.catalog.read_text())["events"]
+    out_root = args.out or DATA_DIR / viewer_datasets.SETS[args.set]
     done = missing = 0
-    for ev in events:
-        for ds in ev["datasets"]:
-            if args.only and ds["dataset_id"] not in args.only:
-                continue
-            url = ds.get("url", "#")
-            if URL_ROOT not in url:
-                continue
-            local = args.mirror / url.split(URL_ROOT, 1)[1]
-            if not local.exists():
-                print(f"missing locally: {local}", file=sys.stderr)
-                missing += 1
-                continue
-            out = args.out / ev["event_id"] / ds["dataset_id"] / "layers.json"
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps(build(local, url), separators=(",", ":")) + "\n")
-            done += 1
+    for ds in viewer_datasets.datasets(viewer_datasets.load(args.catalog), args.set):
+        if args.only and ds["job_id"] not in args.only:
+            continue
+        local = args.mirror / ds["path"]
+        if not local.exists():
+            print(f"missing locally: {local}", file=sys.stderr)
+            missing += 1
+            continue
+        out = out_root / ds["event_id"] / ds["job_id"] / "layers.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(build(local, ds["nc_url"]), separators=(",", ":")) + "\n")
+        done += 1
     print(f"{done} layer indexes written, {missing} products missing locally")
 
 

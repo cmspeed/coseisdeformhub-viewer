@@ -1,24 +1,24 @@
 # Viewer data tools
 
-Everything the viewer loads besides its page is built here from the COSEIS archive:
+The page reads the archive's catalog (`catalog.json` at the root of `COSEIS-ONE_STOP_SHOP/` on
+aria-share, made by coseis-sar) and, for each dataset, files in
+`deformhub-viewer/pngs/<event_id>/<dataset_id>/` (`pngs_urgent/` for the urgent tab) on aria-share.
+These tools make those files from the products:
 
-| Tool | Writes |
+| Tool | Writes, in `data/pngs/<event_id>/<dataset_id>/` (or `data/pngs_urgent/`) |
 |---|---|
-| `build_catalog.py` | `../catalog.json`, `../metadata/<event_id>/<dataset_id>/metadata.json` |
-| `build_urgent_catalog.py` | `../catalog_urgent.json`, `../metadata_urgent/...` (urgent-response tab) |
-| `generate_stac_catalog.py` | `../stac/` |
-| `build_layer_index.py` | `layers.json` next to each `metadata.json` (single-layer downloads) |
-| `generate_pngs_from_catalog.py` | the PNGs and their `metadata.json`, in `data/` |
-| `sync_to_s3.py` | uploads the PNGs to the folder the page loads them from |
+| `generate_pngs_from_catalog.py` | SAR images (`los`, `wrapped`, `wrapped_overlay`, `range`, `azimuth`) and `metadata.json` |
+| `generate_optical_pngs.py` | optical images (`horizontal`, `horizontal_overlay`, `east`, `north`, `uncertainty`) and `metadata.json` |
+| `build_layer_index.py` | `layers.json` (single-layer downloads) |
+| `sync_to_s3.py` | uploads them to aria-share |
 
-`archive_urls.py` holds the archive's public address, `sequence_rules.py` the rule for which
-earthquakes a product contains, and `excluded_jobs.json` the datasets left out of the viewer.
+`viewer_datasets.py` lists a set's datasets from the catalog, with the dataset ids the page uses
+(`../assets/coseis_catalog.js`). `archive_urls.py` holds the archive's public address and
+`excluded_jobs.json` the datasets left out of the viewer.
 
-The PNGs render every dataset in `../catalog.json`: `los.png`, `wrapped.png`,
-`wrapped_overlay.png` (the map overlay), `range.png`, `azimuth.png`, plus a `metadata.json`
-(bounds, stats, color limits). Output goes to `data/pngs/<event_id>/<dataset_id>/`, which is then
-synced to the S3 folder the viewer loads images from (`imageBaseUrl` in
-`assets/coseisdeformhub_viewer.html`).
+In production coseis-sar runs these after each catalog sync (`python -m aria_coseis.viewer`) and
+coseis-publish uploads the result. Run them by hand only to backfill or repair. The dataset id
+function in `viewer_datasets.py` is copied into `aria_coseis/viewer.py`; keep them in step.
 
 ## Setup
 
@@ -30,48 +30,33 @@ pixi install
 
 ## Inputs
 
+- **The catalog:** read from aria-share by default; `--catalog FILE` reads a local copy.
 - **A local copy of the archive** (`ARCHIVE_ROOT`), laid out like `COSEIS-ONE_STOP_SHOP/` on
-  aria-share: `HISTORIC_EVENTS/`, `ARCHIVED_EVENTS/`, `URGENT_RESPONSE/` and
-  `MANIFESTS/precise_queue/`. Its files must be identical to the hosted ones (the layer indexes
-  record byte offsets). Set the path in your shell, never in a tracked file.
-- **The COSEIS SAR catalogue** (`earthquake_info_*.json`, from coseis-sar): one entry per event,
-  with its products (jobs) and the other earthquakes inside them.
-- **USGS** event details for the urgent tab, fetched once and cached in `data/usgs_cache.json`.
-  Behind a TLS-inspecting proxy, set `SSL_CERT_FILE` to the system CA bundle.
+  aria-share. Its files must be identical to the hosted ones (the layer indexes record byte
+  offsets). Set the path in your shell, never in a tracked file.
 
 ## Updating the viewer
 
-After products are added to or replaced in the archive, from this folder:
+After products are added to or replaced in the archive (and the catalog lists them), from this
+folder:
 
 ```bash
 export ARCHIVE_ROOT=/path/to/archive
 export DEFORMHUB_NC_ROOT=$ARCHIVE_ROOT/HISTORIC_EVENTS
 
-# 1. catalogs (the urgent one reads ../catalog.json, so build it second)
-pixi run python build_catalog.py --catalogue /path/to/earthquake_info_<...>.json --mirror $ARCHIVE_ROOT
-pixi run python build_urgent_catalog.py --archive $ARCHIVE_ROOT
-pixi run python generate_stac_catalog.py
-
-# 2. single-layer indexes, for new datasets and for any product file replaced under the same name
+pixi run python generate_pngs_from_catalog.py [--event-id ID]              # SAR, archive
+pixi run python generate_pngs_from_catalog.py --set urgent [--event-id ID] # SAR, urgent
+pixi run python generate_optical_pngs.py --mirror $ARCHIVE_ROOT [--only ID]
 pixi run python build_layer_index.py --mirror $ARCHIVE_ROOT [--only DATASET_ID ...]
-pixi run python build_layer_index.py --mirror $ARCHIVE_ROOT --catalog ../catalog_urgent.json \
-    --out ../metadata_urgent [--only DATASET_ID ...]
-
-# 3. PNGs (see Run below; finished datasets are skipped), then upload them (see Upload)
-
-# 4. copy the rendered metadata.json files into the repo
-rsync -am --include='*/' --include='metadata.json' --exclude='*' data/pngs/ ../metadata/
-rsync -am --include='*/' --include='metadata.json' --exclude='*' data/pngs_urgent/ ../metadata_urgent/
+pixi run python build_layer_index.py --mirror $ARCHIVE_ROOT --set urgent [--only DATASET_ID ...]
 ```
 
-If images of existing datasets changed, bump `imageVersion` in
-`../assets/coseisdeformhub_viewer.html` (see Upload). Then commit `../catalog*.json`,
-`../metadata*/`, `../stac/` and the page in one PR, and merge it only after the PNGs and any
-replaced products are on aria-share.
+Then upload the new files (see Upload). Nothing is committed for new products. If images of
+existing datasets changed, bump `imageVersion` in `../assets/coseisdeformhub_viewer.html` in a PR.
 
 ## Point it at the .nc files
 
-Each dataset's `url` in `catalog.json` is an aria-share URL. If the
+Each product's `url` in the catalog is an aria-share URL. If the
 `HISTORIC_EVENTS` tree is on a local disk, pass that directory and the files are
 read in place (the part of the URL after `/HISTORIC_EVENTS/` is appended to it):
 
@@ -110,18 +95,10 @@ tail -f data/pngs/_run_shard*of6.log
 ```
 
 Useful options: `--event-id ID` (repeatable), `--shard I/N`, `--only-job-id DATASET_ID`,
-`--start N` / `--limit N`, `--catalog PATH`, `--output-dir DIR`.
+`--start N` / `--limit N`, `--catalog PATH`, `--set urgent`, `--output-dir DIR`.
 
-### Urgent-response tab
-
-The urgent tab has its own catalog and image folder. Its `.nc` files are in
-`URGENT_RESPONSE/`, next to `HISTORIC_EVENTS/`, and are found from the same
-`DEFORMHUB_NC_ROOT`:
-
-```bash
-pixi run python generate_pngs_from_catalog.py \
-    --catalog ../catalog_urgent.json --output-dir data/pngs_urgent
-```
+The urgent tab's `.nc` files are in `URGENT_RESPONSE/`, next to `HISTORIC_EVENTS/`, and are found
+from the same `DEFORMHUB_NC_ROOT`.
 
 Afterwards:
 - `grep -c "not found locally" data/pngs/_run_*.log` should be 0 when
@@ -145,9 +122,8 @@ Log files (`_*`) are never uploaded; they contain local paths.
 
 Files are uploaded with `Cache-Control: max-age=3600`, so browsers pick up
 regenerated PNGs within an hour. To make everyone see them right away, bump
-`imageVersion` in `../assets/coseisdeformhub_viewer.html` in the same PR that
-updates `../metadata/`; it changes every PNG URL (`?v=<n>`), so no cached copy
-is reused.
+`imageVersion` in `../assets/coseisdeformhub_viewer.html`; it changes every PNG
+URL (`?v=<n>`), so no cached copy is reused.
 
 Files uploaded before the cache-control flag was added have no such header. To
 set it on them once without re-uploading:
@@ -181,10 +157,8 @@ aws s3 cp s3://<bucket>/COSEIS-ONE_STOP_SHOP/deformhub-viewer/pngs/ \
 - `PNG_VERSION` in `generate_pngs_from_catalog.py` is stamped into each
   `metadata.json`; bump it when rendering changes and the next run redoes every
   dataset rendered by an older version.
-- A dataset's `metadata.json` also lives in this repo under
-  `../metadata/<event_id>/<dataset_id>/` (`../metadata_urgent/` for the urgent tab); when PNGs for a new or changed dataset
-  are uploaded, copy its new `metadata.json` there too, so the overlay bounds
-  match the image.
 - `layers.json` (single-layer downloads) comes from `build_layer_index.py`;
-  rebuild it whenever a product file changes, even under the same name, or the
-  viewer falls back to the full netCDF.
+  rebuild and upload it whenever a product file changes, even under the same
+  name, or the viewer falls back to the full netCDF.
+- `generate_stac_catalog.py` and `../stac/` still describe the catalogs this
+  repo used to hold; they are not updated from the archive's catalog yet.
