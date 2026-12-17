@@ -21,7 +21,6 @@ requests = "*"
 affine = "*"
 awscli = "*"
 pystac = "*"
-pytest = "*"
 
 [pypi-dependencies]
 tile-mate = "*"

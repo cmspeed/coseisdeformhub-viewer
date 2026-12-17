@@ -26,7 +26,6 @@ Install [pixi](https://pixi.sh), then from this folder:
 
 ```bash
 pixi install
-pixi run pytest tests   # offline checks
 ```
 
 ## Inputs
